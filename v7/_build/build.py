@@ -67,6 +67,11 @@ def page_vars(abspath):
     depth = tree_rel.count("/")
     REL = "../" * depth
     lang_href = (REL + "en/" + tree_rel) if lang == "zh" else ("../" + REL + tree_rel)
+    # 只有中文的單頁（例如 meetings/2026-11-28-anniversary.html）：EN 切換改指英文版同資料夾的索引頁，不指向不存在的檔案
+    if lang == "zh" and not os.path.exists(os.path.join(ROOT, "en", tree_rel)):
+        folder = os.path.dirname(tree_rel)
+        idx = (folder + "/index.html") if folder else "index.html"
+        lang_href = REL + "en/" + (idx if os.path.exists(os.path.join(ROOT, "en", idx)) else "index.html")
     return rel, lang, tree_rel, REL, lang_href
 
 def url_of(lang, tree_rel):
