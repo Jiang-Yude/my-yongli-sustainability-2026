@@ -5,7 +5,7 @@
 GitHub Pages 鏡像（工作備存，非對外）：https://jiang-yude.github.io/my-yongli-sustainability-2026/v7/
 
 > 本資料夾是**目前對外的唯一正式版本**（2026-05-31 上線，取代舊 v4）。
-> 對外發布、教稿、商會推廣一律用 Vercel 網址。
+> 對外發布、教稿、商會推廣一律用正式網址 https://rctsi.3481.org/ 。
 > 曝光政策（2026-07-08 江江拍板）：本站刻意公開，含 sitemap、GA4、歡迎 AI 爬蟲，成員真名屬正常公開內容。
 
 ## 架構（B 架構：單一來源產生器）
@@ -17,7 +17,7 @@ GitHub Pages 鏡像（工作備存，非對外）：https://jiang-yude.github.io
 - `profiles/`：社員個人誌（中英各 15 頁，編號有跳號屬正常，部分社員尚無個人頁）。
 - `services/`：七項服務計畫頁。
 - 影片區塊：YouTube embed `efSFDYWcwG0`（2026-06-08 起，取代 Vimeo）。
-- 流量：GA4 `G-1RCWR62S07` ＋ Vercel Web Analytics / Speed Insights。
+- 流量：GA4 `G-1RCWR62S07`；自建後台 `/stats`（密碼保護）。
 
 ## 修改與部署流程（鐵則：先 commit push、再 deploy）
 
@@ -34,12 +34,14 @@ python3 _build/check.py
 # 4. commit + push（真相源是 GitHub main）
 git add -A && git commit -m "..." && git push
 
-# 5. 部署（若已接 Vercel Git integration，push 即自動部署，本步免跑）
-/Users/jiangyude2/.npm-global/bin/vercel --prod --yes
+# 5. 部署（Cloudflare Pages 專案 3481rctsi，扶輪社帳戶）：先推候選看過，再推正式
+cd ../cloudflare && ./build.sh
+CLOUDFLARE_ACCOUNT_ID=<扶輪社帳戶 ID> npx wrangler pages deploy --project-name 3481rctsi --branch safe-candidate --commit-dirty=true
+# 看過 https://safe-candidate.3481rctsi.pages.dev 再把 --branch 改成 main 推正式（要江江當輪說好）
 ```
 
 - BASE_URL 在 `_build/build.py` 開頭，換網域改該常數再 rebuild。
-- Vercel 專案：`jiang-coach/3481rctsi`（projectId `prj_AsFeRk75gQ05uaMojCLpSgpMyXWZ`），`v7/.vercel` 已 link。
+- 2026-11 起正式站在 Cloudflare Pages（專案 `3481rctsi`、扶輪社帳戶，帳戶 ID 見主知識庫 `_agent/tools/safe-deploy/cf-accounts.json`）；`cloudflare/build.sh` 把 v7 複製到 `cloudflare/public` 再部署，影片走 R2 `rctsi-videos`（`/video/<檔名>.mp4`）。舊 Vercel 專案 `jiang-coach/3481rctsi` 已不是正式站。
 
 ## 版本沿革
 
