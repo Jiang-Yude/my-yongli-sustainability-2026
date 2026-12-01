@@ -25,7 +25,7 @@ SOURCES = {
     ],
     "vicky": [
         ("local", "profiles/02-vicky-lee.html", "李琪 Vicky 在永力社的人物誌"),
-        ("remote", "https://tamsuitraveler.vercel.app/", "旅學堂官網首頁"),
+        ("remote", "https://www.tamsuitraveler.com/", "旅學堂官網首頁"),
     ],
     # 英文站用的知識，key 為「人格_en」，後端依訪客語言取用
     "secretary_en": [
@@ -35,7 +35,7 @@ SOURCES = {
     ],
     "vicky_en": [
         ("local", "en/profiles/02-vicky-lee.html", "Vicky Lee's member profile"),
-        ("remote", "https://tamsuitraveler.vercel.app/", "Tamsui Traveler website (Chinese)"),
+        ("remote", "https://www.tamsuitraveler.com/", "Tamsui Traveler website (Chinese)"),
     ],
 }
 
