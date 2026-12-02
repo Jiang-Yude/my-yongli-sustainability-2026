@@ -20,6 +20,8 @@ V7 單一來源產生器（B 架構）
 """
 import os, re, html, json
 import members_render
+import meetings_render
+import profiles_render
 
 # ====== 設定 ======
 BASE_URL = "https://rctsi.3481.org"   # ⚠️ V7 若換網址，改這裡再 rebuild
@@ -395,6 +397,10 @@ def write_robots():
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(txt)
 
+MEETINGS = meetings_render.load_data()
+PROFILE_UPDATES = profiles_render.load_data()
+
+
 def main():
     pages = sorted(iter_pages())
     stats = {"zh": 0, "en": 0}; pages_meta = []; samples = []
@@ -419,6 +425,11 @@ def main():
                                 FOOTER_MARK, r'<footer\b.*?</footer>', "footer", rel)
         # 社員名冊（資料驅動：_build/data/members.json，只有 members.html 有標記）
         content = members_render.apply_members(content, lang)
+        # 例會與活動（資料驅動：_build/data/meetings.json，只有 meetings/index.html 有標記）
+        if meetings_render.MARK[0] in content:
+            content = meetings_render.apply(content, lang, MEETINGS)
+        # 個人頁近況（資料驅動：_build/data/profile_updates.json）
+        content = profiles_render.apply(content, rel, lang, PROFILE_UPDATES)
         # head SEO/GEO
         tm = re.search(r'<title>(.*?)</title>', content, flags=re.S)
         title_text = tm.group(1).strip() if tm else SITE_NAME[lang]

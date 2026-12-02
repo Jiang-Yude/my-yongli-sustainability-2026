@@ -6,6 +6,7 @@
 資料驅動化第一階段（2026-07-10）：新增／修改社員只改 members.json，
 中英列表由 build.py 一起重生，不再手改兩份 HTML。
 """
+import html
 import json
 import os
 
@@ -29,6 +30,14 @@ def _lv(value, lang):
     return value
 
 
+def _hub(card, field, lang):
+    """社友在活動看板後台改的職稱、一句話介紹（sync_hub.py 寫進 card["hub"]）。
+    一律當純文字跳脫；英文空白時用中文；中文也空白就回空字串，維持原本的。"""
+    v = (card.get("hub") or {}).get(field) or {}
+    t = v.get(lang) or (v.get("zh") if lang == "en" else "") or ""
+    return html.escape(t, quote=False) if t else ""
+
+
 def render_card(card, lang):
     out = []
     role_attr = f' data-role="{card["dataRole"]}"' if card.get("dataRole") else ""
@@ -48,14 +57,15 @@ def render_card(card, lang):
     out.append(f'<div class="avatar" style="{_lv(card["avatarStyle"], lang)}" {CID}></div>')
     out.append(f'<div class="info" {CID}>')
     out.append(f'<div class="name" {CID}>{_lv(card["name"], lang)}</div>')
-    out.append(f'<div class="role" {CID}>{_lv(card["role"], lang)}</div>')
+    out.append(f'<div class="role" {CID}>{_hub(card, "role", lang) or _lv(card["role"], lang)}</div>')
     out.append("</div>")
     out.append("</a>" if profile else "</div>")
 
-    if card.get("theme") or card.get("chips"):
+    theme_html = _hub(card, "theme", lang) or (_lv(card["theme"], lang) if card.get("theme") else "")
+    if theme_html or card.get("chips"):
         out.append(f'<div class="member-body" {CID}>')
-        if card.get("theme"):
-            out.append(f'<p class="theme-line" {CID}>{_lv(card["theme"], lang)}</p>')
+        if theme_html:
+            out.append(f'<p class="theme-line" {CID}>{theme_html}</p>')
         if card.get("chips"):
             out.append(f'<div class="focus-row" {CID}>')
             for chip in card["chips"]:

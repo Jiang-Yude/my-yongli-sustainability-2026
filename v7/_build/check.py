@@ -126,6 +126,46 @@ for name in sorted(BACKEND_ONLY):
     if hit:
         errors.append(f"[後台頁回歸] {name} 的 SITE-HEAD 被埋了追蹤碼：{', '.join(hit)}")
 
+# 6. 資料驅動區塊防壞（2026-12-02，後台自動發布的閘門，氖哥審第 8 點）
+#    JSON-LD 全部解析得了；標記成對；照片檔真的存在；例會頁卡片數跟資料一致、不會異常變少。
+import json as _json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import meetings_render as _mr
+PAIRS = [("<!--MEETINGS:START-->", "<!--MEETINGS:END-->"), ("<!--MEETINGS-LD:START-->", "<!--MEETINGS-LD:END-->"),
+         ("<!--PROFILE-UPDATES:START-->", "<!--PROFILE-UPDATES:END-->")]
+for page in html_pages():
+    rel = os.path.relpath(page, ROOT)
+    content = open(page, encoding="utf-8", errors="ignore").read()
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', content, re.S):
+        try:
+            _json.loads(m.group(1))
+        except Exception as e:
+            errors.append(f"[JSON-LD 壞掉] {rel}：{e}")
+    for a_, b_ in PAIRS:
+        ca, cb = content.count(a_), content.count(b_)
+        if ca != cb or ca > 1 or (ca and content.index(a_) > content.index(b_)):
+            errors.append(f"[標記不成對] {rel}：{a_} {ca} 個、{b_} {cb} 個")
+    if rel.replace(os.sep, "/").startswith(("profiles/", "en/profiles/")) and "<!--PROFILE-UPDATES:START-->" not in content:
+        errors.append(f"[標記缺少] {rel} 沒有 PROFILE-UPDATES 區塊")
+    for g in re.findall(r"data-gallery='([^']*)'", content):
+        try:
+            items = _json.loads(g)
+        except Exception:
+            errors.append(f"[照片清單壞掉] {rel}"); continue
+        for it in items:
+            for suf in (".webp", "-s.webp"):
+                f = os.path.join(ROOT, "assets", "img", "meetings", it[0] + suf)
+                if not os.path.exists(f):
+                    errors.append(f"[照片不見] {rel} -> assets/img/meetings/{it[0]}{suf}")
+_vis = len(_mr.visible_cards(_mr.load_data()))
+for mp in ("meetings/index.html", "en/meetings/index.html"):
+    c = open(os.path.join(ROOT, mp), encoding="utf-8").read()
+    n = len(re.findall(r'<article [^>]*class="mt-card', c))
+    if n != _vis:
+        errors.append(f"[例會卡數不符] {mp} 有 {n} 張，資料是 {_vis} 張（忘了跑 build.py？）")
+    if n < 40:
+        errors.append(f"[例會卡異常變少] {mp} 只剩 {n} 張，低於 40 張下限，不准上線")
+
 # 結果
 if errors:
     print(f"❌ 檢查失敗，共 {len(errors)} 項（掃描 {ref_count} 個內部引用）：")

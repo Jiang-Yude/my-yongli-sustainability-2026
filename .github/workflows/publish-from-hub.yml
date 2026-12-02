@@ -1,0 +1,157 @@
+# 後台上官網：活動看板（rotary-events-hub）有人按「上官網」或社友存了個人頁，
+# 這裡每 10 分鐘來看一次，有待發布就拉資料 → 套版型重產 → 品質檢查 → commit → 部署 → 回報後台。
+#
+# 江江 2026-12-02 常設授權：只限「版型不變、只更新資料」自動上正式站；check.py 沒過就不部署。
+# 版型、程式、模板的改動仍照 README 手動流程，要江江當輪說好才推正式。
+#
+# 需要的 secrets：
+#   SITE_EXPORT_TOKEN       後台匯出金鑰（跟後台 Pages secret 同一把）
+#   CLOUDFLARE_API_TOKEN    只限扶輪社帳戶 Pages 編輯的金鑰
+#   CLOUDFLARE_ACCOUNT_ID   扶輪社帳戶 ID
+# 退路：後台把卡的「上官網」取消再等下一輪；或 git revert 該 commit；或 Cloudflare Pages 回上一版部署。
+name: publish from hub
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "沒有待發布也照跑一次"
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-from-hub
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  HUB_URL: https://rotary-hub-v7n2x8.pages.dev
+  SITE_EXPORT_TOKEN: ${{ secrets.SITE_EXPORT_TOKEN }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build.py 的 dateModified 要逐版比對
+
+      - name: 有沒有待發布
+        id: pending
+        run: |
+          out=$(python3 v7/_build/sync_hub.py --check)
+          echo "$out"
+          echo "$out" >> "$GITHUB_OUTPUT"
+
+      - name: 決定要不要跑
+        id: go
+        run: echo "run=${{ steps.pending.outputs.pending == 'true' || inputs.force == true }}" >> "$GITHUB_OUTPUT"
+
+      - name: 準備 Python
+        if: steps.go.outputs.run == 'true'
+        run: pip install --quiet pillow==11.*
+
+      - name: 拉後台資料、重產、品質檢查、本機 commit
+        id: build
+        if: steps.go.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python3 v7/_build/sync_hub.py
+          (cd v7 && python3 _build/build.py && python3 _build/build.py > /dev/null && python3 _build/check.py)
+          git config user.name "rctsi-hub-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A v7
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else
+            git commit -q -m "後台上官網：自動同步例會、活動與社友資料" -m "來源：活動看板後台 /api/site/export"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 跟上 main（有新 commit 就重產重檢）
+        if: steps.go.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          before=$(git rev-parse origin/main)
+          git fetch -q origin main
+          if [ "$before" != "$(git rev-parse origin/main)" ]; then
+            git rebase -q origin/main || { git rebase --abort || true; echo "::error::rebase 衝突，停下來不部署"; exit 1; }
+            (cd v7 && python3 _build/build.py > /dev/null && python3 _build/build.py > /dev/null && python3 _build/check.py)
+            git add -A v7
+            git diff --cached --quiet || git commit -q -m "後台上官網：合併 main 後重產"
+          fi
+
+      # 先部署、驗收，最後才 push 與回報（氖哥審程式第 2 點：push 成功但部署失敗，下一輪會誤判沒變化）
+      # 有待發布就一定部署，不看這輪有沒有新 commit
+      - name: 部署到 Cloudflare Pages（3481rctsi）
+        if: steps.go.outputs.run == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          cd cloudflare && ./build.sh
+          npx --yes wrangler@4 pages deploy public --project-name 3481rctsi --branch main --commit-dirty=true
+
+      - name: 線上驗收
+        if: steps.go.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          sleep 20
+          for p in meetings/ en/meetings/; do
+            ok=0
+            for i in 1 2 3 4 5 6; do
+              code=$(curl -s -o /tmp/p.html -w '%{http_code}' "https://rctsi.3481.org/$p?v=$GITHUB_RUN_ID-$i")
+              # 線上的卡片區要跟這次產出的逐字一樣（不只比張數，改字也驗得到；加參數繞過 CDN 快取）
+              python3 - "$p" <<'PY' && { ok=1; break; } || true
+          import sys, re
+          p = sys.argv[1]
+          grab = lambda t: re.search(r"<!--MEETINGS:START-->(.*?)<!--MEETINGS:END-->", t, re.S)
+          on, mine = grab(open("/tmp/p.html", encoding="utf-8").read()), grab(open(f"v7/{p}index.html", encoding="utf-8").read())
+          sys.exit(0 if on and mine and on.group(1) == mine.group(1) else 1)
+          PY
+              echo "$p 第 $i 次還沒一致（HTTP $code），等 15 秒"; sleep 15
+            done
+            test "$ok" = 1 || { echo "::error::$p 線上內容跟這次產出的不一樣"; exit 1; }
+            echo "$p 線上一致"
+          done
+
+      # 只推一次；被拒絕（有人剛推新版）就失敗，待發布不清，下一輪從新的 main 重跑一次（氖哥複審第 1 點）
+      - name: push
+        if: steps.go.outputs.run == 'true'
+        run: |
+          git push -q origin HEAD:main || { echo "::error::push 被拒絕（main 剛有新 commit），下一輪會從新的 main 重新同步與部署"; exit 1; }
+
+      - name: 回報後台：成功
+        if: success() && steps.go.outputs.run == 'true'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHANGED: ${{ steps.build.outputs.changed }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          st = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "rctsi-hub-sync.json")))
+          body = json.dumps({"status": "live", "pendingAt": st.get("pendingAt"), "run": os.environ["RUN_URL"],
+                             "message": "已部署" if os.environ.get("CHANGED") == "true" else "已部署（內容沒有變化）"}).encode()
+          req = urllib.request.Request(os.environ["HUB_URL"] + "/api/site/export", data=body, method="POST",
+                                       headers={"Authorization": "Bearer " + os.environ["SITE_EXPORT_TOKEN"], "content-type": "application/json"})
+          print(urllib.request.urlopen(req, timeout=30).read().decode())
+          PY
+
+      - name: 回報後台：失敗
+        if: failure() && steps.go.outputs.run == 'true'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PENDING_AT: ${{ steps.pending.outputs.pendingAt }}
+        run: |
+          python3 - <<'PY' || true
+          import json, os, urllib.request
+          body = json.dumps({"status": "failed", "pendingAt": os.environ.get("PENDING_AT") or None, "run": os.environ["RUN_URL"],
+                             "message": "自動發布失敗，已通知管理員，下一輪會再試"}).encode()
+          req = urllib.request.Request(os.environ["HUB_URL"] + "/api/site/export", data=body, method="POST",
+                                       headers={"Authorization": "Bearer " + os.environ["SITE_EXPORT_TOKEN"], "content-type": "application/json"})
+          print(urllib.request.urlopen(req, timeout=30).read().decode())
+          PY

@@ -12,6 +12,9 @@ GitHub Pages 鏡像（工作備存，非對外）：https://jiang-yude.github.io
 
 - `_build/build.py`：全站頁首頁尾、`<head>` SEO（canonical / hreflang / OG / JSON-LD）、sitemap.xml、robots.txt 的唯一來源。可重複執行（idempotent）。
 - `_build/templates/`：中英頁首頁尾模板。改導航或簽名檔只改這裡，然後跑 build。
+- `_build/data/meetings.json`：**例會與活動唯一來源**（2026-12-02 起）。55 張手寫卡已逐字遷移（中英、JSON-LD 都一樣），`meetings/index.html` 的 MEETINGS／MEETINGS-LD 標記區由 build.py 重生，不要手改。官網原有卡 `source=site`，後台上架的 `source=hub`。
+- `_build/data/profile_updates.json`：社友近況，渲染到每個個人頁 hero 後面的 PROFILE-UPDATES 區塊（沒有近況時是空的）。
+- **後台上官網（2026-12-02）**：活動看板 https://rotary-hub-v7n2x8.pages.dev/site.html 是這個官網的後台。執行秘書、社長改例會與活動卡、勾「上官網」；社友只能改成員頁指定給自己的名冊卡與近況。`.github/workflows/publish-from-hub.yml` 每 10 分鐘問後台有沒有待發布 → `_build/sync_hub.py` 拉資料與照片（照片放 `assets/img/meetings/hub/`）→ build、check → 部署 → 線上逐字比對 → push → 回報後台。江江 2026-12-02 常設授權只限「版型不變、資料更新」；版型與程式照下面手動流程。後台資料手改這裡的 JSON 會被下一輪同步蓋掉（source=site 的卡除外）。
 - `_build/data/members.json`：**社員名冊唯一來源**（2026-07-10 起）。新增／修改社員只改這份 JSON，`members.html` 中英兩頁的社員卡由 build.py 自動重生，不要手改 HTML 的 MEMBERS 標記區。
 - 中文頁在 v7 根層，英文鏡像在 `en/`（結構完全對稱）。英文源稿在 repo 根的 `_i18n-en/*.md`。
 - `profiles/`：社員個人誌（中英各 15 頁，編號有跳號屬正常，部分社員尚無個人頁）。

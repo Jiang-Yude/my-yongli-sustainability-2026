@@ -1,0 +1,3588 @@
+{
+ "_說明": "例會與活動唯一來源。官網原有卡 source=site；後台上架 source=hub（由 sync_hub.py 寫入）。改完跑 python3 _build/build.py。",
+ "ldName": {
+  "zh": "永力社 2024-2026 例會與活動",
+  "en": "Rotary Club of Taipei Sustainable Impact Meetings and Activities 2024-2026"
+ },
+ "years": [
+  {
+   "id": "2026-27",
+   "title": {
+    "zh": "2026-27 年度",
+    "en": "2026-27"
+   },
+   "intro": {
+    "zh": "這個年度的例會與活動陸續補上。",
+    "en": "Meetings and activities of this year will be added as they happen."
+   }
+  },
+  {
+   "id": "2025-26",
+   "title": {
+    "zh": "2025-26 年度｜深耕年",
+    "en": "2025-26｜Deepening Year"
+   },
+   "intro": {
+    "zh": "第二年把例會變成永續學習的教室：ESG、碳盤查、循環經濟、AI 應用輪番上場。一週年社慶、成為和平扶輪社、女力影響力論壇，再到台北世界年會的志工與路跑，社友一路都在場。",
+    "en": "In the second year, regular meetings became a classroom for sustainability learning: ESG, carbon inventory, the circular economy, and AI applications took turns. From the first anniversary celebration, becoming a Peacebuilder Club, and the Women's Impact Forum, to volunteering and the run at the Rotary International Convention in Taipei, the Members were there all the way."
+   }
+  },
+  {
+   "id": "2024-25",
+   "title": {
+    "zh": "2024-25 年度｜創社年",
+    "en": "2024-25｜Charter Year"
+   },
+   "intro": {
+    "zh": "從 2024 年 8 月的發起人會議開始，臨時社一次一次聚起來，11 月正式授證成立。第一年就辦了聯合例會、音樂發表會、年度感恩餐會，大家從彼此認識，走到一起做事。",
+    "en": "Starting with the founders' meeting in August 2024, the provisional club gathered time after time and was formally chartered in November. In its first year it held joint meetings, a music recital, and an annual thanksgiving dinner, and everyone went from getting to know one another to working together."
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "m-2026-11-28-00",
+   "source": "site",
+   "year": "2026-27",
+   "cat": "club",
+   "date": "2026-11-28",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.11.28（六）",
+    "en": "2026.11.28 (Sat)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "授證二週年社慶",
+    "en": "2nd Charter Anniversary"
+   },
+   "big": true,
+   "h3": {
+    "zh": "<a href=\"2026-11-28-anniversary.html\" style=\"color:inherit\">授證二週年暨共融衛星社成立元年社慶</a>",
+    "en": "<a href=\"../../meetings/2026-11-28-anniversary.html\" style=\"color:inherit\">2nd Charter Anniversary and First Year of the Satellite Club</a>"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "活動紀錄",
+    "en": "Event page"
+   },
+   "topic": {
+    "zh": "二週年影片、七個服務計畫、晚會流程與 294 張現場照片（專業攝影 199 張、LINE 群組 95 張），點進去看完整一頁。",
+    "en": "Second-anniversary video, the seven service projects, the programme and 294 on-site photos (199 by a professional photographer, 95 shared in the LINE group) (page in Chinese)."
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "thumb": {
+    "kind": "link",
+    "href": "2026-11-28-anniversary.html",
+    "style": "display:block;position:relative;width:100%;aspect-ratio:16/9;border-bottom:1px solid var(--line-soft);background:var(--bg-soft)",
+    "src": "../assets/img/meetings/20261128/kv.jpg",
+    "w": 1920,
+    "h": 1080,
+    "alt": {
+     "zh": "授證二週年社慶 主視覺",
+     "en": "2nd Charter Anniversary key visual"
+    },
+    "imgStyle": "display:block;width:100%;height:100%;object-fit:cover",
+    "hrefEn": "../../meetings/2026-11-28-anniversary.html",
+    "srcEn": "../../assets/img/meetings/20261128/kv.jpg"
+   },
+   "order": 0,
+   "ld": false
+  },
+  {
+   "id": "m-2026-06-22-01",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2026-06-22",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.06.22（一）",
+    "en": "2026.06.22 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第42次例會",
+    "en": "42nd Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 42 次例會",
+    "en": "42nd Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "鹿港陳阿彰：走歪路的觀光系畢業生？張艾筆：AI 時代影像產業的新價值鏈",
+    "en": "Chen A-zhang of Lukang: A Tourism Graduate Who Took the Wrong Path? Zhang Ai-bi: The New Value Chain of the Imaging Industry in the AI Era"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 42,
+   "gallery": [
+    [
+     "20260622-77",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260622-77-s.webp",
+    "srcEn": "../../assets/img/meetings/20260622-77-s.webp"
+   },
+   "aria": {
+    "zh": "看 第42次例會 的照片",
+    "en": "View photos of 42nd Regular Meeting"
+   },
+   "order": -1,
+   "ld": true,
+   "ldName": {
+    "zh": "第 42 次例會",
+    "en": "42nd Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "鹿港陳阿彰：走歪路的觀光系畢業生？張艾筆：AI 時代影像產業的新價值鏈",
+    "en": "Chen A-zhang of Lukang: A Tourism Graduate Who Took the Wrong Path? Zhang Ai-bi: The New Value Chain of the Imaging Industry in the AI Era"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260622-77.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2026-06-17-02",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "region",
+   "date": "2026-06-17",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.06.17（三）",
+    "en": "2026.06.17 (Wed)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "世界年會志工",
+    "en": "Rotary International Convention Volunteers"
+   },
+   "big": true,
+   "h3": {
+    "zh": "世界年會志工",
+    "en": "Rotary International Convention Volunteers"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260617-76",
+     600,
+     338
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260617-76-s.webp",
+    "srcEn": "../../assets/img/meetings/20260617-76-s.webp"
+   },
+   "aria": {
+    "zh": "看 世界年會志工 的照片",
+    "en": "View photos of Rotary International Convention Volunteers"
+   },
+   "order": -2,
+   "ld": true,
+   "ldName": {
+    "zh": "世界年會志工",
+    "en": "Rotary International Convention Volunteers"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260617-76.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-06-15-03",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "region",
+   "date": "2026-06-15",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.06.15（一）",
+    "en": "2026.06.15 (Mon)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "擔任世界年會志工",
+    "en": "Volunteering at the Rotary International Convention"
+   },
+   "big": false,
+   "h3": {
+    "zh": "擔任世界年會志工",
+    "en": "Volunteering at the Rotary International Convention"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260615-51",
+     600,
+     450
+    ],
+    [
+     "20260615-52",
+     600,
+     450
+    ],
+    [
+     "20260615-53",
+     450,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260615-51-s.webp",
+    "srcEn": "../../assets/img/meetings/20260615-51-s.webp"
+   },
+   "aria": {
+    "zh": "看 擔任世界年會志工 的照片",
+    "en": "View photos of Volunteering at the Rotary International Convention"
+   },
+   "order": -3,
+   "ld": true,
+   "ldName": {
+    "zh": "擔任世界年會志工",
+    "en": "Volunteering at the Rotary International Convention"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260615-51.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-06-13-04",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "region",
+   "date": "2026-06-13",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.06.13（六）",
+    "en": "2026.06.13 (Sat)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "世界年會",
+    "en": "Rotary International Convention"
+   },
+   "big": true,
+   "h3": {
+    "zh": "世界年會",
+    "en": "Rotary International Convention"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "變更例會，參與台北國際年會根除小兒麻痺路跑｜總統府廣場",
+    "en": "Rescheduled meeting: joining the End Polio run at the Rotary International Convention in Taipei｜Presidential Office Plaza"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260613-71",
+     423,
+     600
+    ],
+    [
+     "20260613-72",
+     600,
+     422
+    ],
+    [
+     "20260613-73",
+     600,
+     450
+    ],
+    [
+     "20260613-74",
+     600,
+     333
+    ],
+    [
+     "20260613-75",
+     600,
+     323
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260613-71-s.webp",
+    "srcEn": "../../assets/img/meetings/20260613-71-s.webp"
+   },
+   "aria": {
+    "zh": "看 世界年會 的照片",
+    "en": "View photos of Rotary International Convention"
+   },
+   "order": -4,
+   "ld": true,
+   "ldName": {
+    "zh": "世界年會",
+    "en": "Rotary International Convention"
+   },
+   "ldDesc": {
+    "zh": "變更例會，參與台北國際年會根除小兒麻痺路跑｜總統府廣場",
+    "en": "Rescheduled meeting: joining the End Polio run at the Rotary International Convention in Taipei｜Presidential Office Plaza"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260613-71.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-06-12-05",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "region",
+   "date": "2026-06-12",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.06.12（五）",
+    "en": "2026.06.12 (Fri)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "世界年會迎賓晚宴",
+    "en": "Rotary International Convention Welcome Dinner"
+   },
+   "big": false,
+   "h3": {
+    "zh": "世界年會迎賓晚宴",
+    "en": "Rotary International Convention Welcome Dinner"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260612-70",
+     400,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260612-70-s.webp",
+    "srcEn": "../../assets/img/meetings/20260612-70-s.webp"
+   },
+   "aria": {
+    "zh": "看 世界年會迎賓晚宴 的照片",
+    "en": "View photos of Rotary International Convention Welcome Dinner"
+   },
+   "order": -5,
+   "ld": true,
+   "ldName": {
+    "zh": "世界年會迎賓晚宴",
+    "en": "Rotary International Convention Welcome Dinner"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260612-70.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-05-30-06",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "service",
+   "date": "2026-05-30",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.05.30（六）",
+    "en": "2026.05.30 (Sat)"
+   },
+   "catLabel": {
+    "zh": "服務與交流",
+    "en": "Service and Exchange"
+   },
+   "dataTitle": {
+    "zh": "AI應用工作坊",
+    "en": "AI Application Workshop"
+   },
+   "big": false,
+   "h3": {
+    "zh": "AI應用工作坊",
+    "en": "AI Application Workshop"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260530-69",
+     480,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260530-69-s.webp",
+    "srcEn": "../../assets/img/meetings/20260530-69-s.webp"
+   },
+   "aria": {
+    "zh": "看 AI應用工作坊 的照片",
+    "en": "View photos of AI Application Workshop"
+   },
+   "order": -6,
+   "ld": true,
+   "ldName": {
+    "zh": "AI應用工作坊",
+    "en": "AI Application Workshop"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260530-69.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-05-16-07",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "service",
+   "date": "2026-05-16",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.05.16（六）",
+    "en": "2026.05.16 (Sat)"
+   },
+   "catLabel": {
+    "zh": "服務與交流",
+    "en": "Service and Exchange"
+   },
+   "dataTitle": {
+    "zh": "女力影響力論壇",
+    "en": "Women's Impact Forum"
+   },
+   "big": true,
+   "h3": {
+    "zh": "女力影響力論壇",
+    "en": "Women's Impact Forum"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "2026 台灣女力影響力論壇｜台大霖澤館",
+    "en": "2026 Taiwan Women's Impact Forum｜Linze Hall, NTU"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260516-66",
+     600,
+     338
+    ],
+    [
+     "20260516-67",
+     600,
+     450
+    ],
+    [
+     "20260516-68",
+     600,
+     376
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260516-66-s.webp",
+    "srcEn": "../../assets/img/meetings/20260516-66-s.webp"
+   },
+   "aria": {
+    "zh": "看 女力影響力論壇 的照片",
+    "en": "View photos of Women's Impact Forum"
+   },
+   "order": -7,
+   "ld": true,
+   "ldName": {
+    "zh": "女力影響力論壇",
+    "en": "Women's Impact Forum"
+   },
+   "ldDesc": {
+    "zh": "2026 台灣女力影響力論壇｜台大霖澤館",
+    "en": "2026 Taiwan Women's Impact Forum｜Linze Hall, NTU"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260516-66.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-04-27-08",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2026-04-27",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.04.27（一）",
+    "en": "2026.04.27 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第38次例會",
+    "en": "38th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 38 次例會",
+    "en": "38th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "江昱德：如何用 AI 協助撰寫影響力報告書；沈煒庭：公私部門如何協同合作落實永續影響力",
+    "en": "Jiang Yu-de: How to Use AI to Help Write an Impact Report; Shen Wei-ting: How the Public and Private Sectors Can Collaborate to Deliver Sustainable Impact"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 38,
+   "gallery": [
+    [
+     "20260427-65",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260427-65-s.webp",
+    "srcEn": "../../assets/img/meetings/20260427-65-s.webp"
+   },
+   "aria": {
+    "zh": "看 第38次例會 的照片",
+    "en": "View photos of 38th Regular Meeting"
+   },
+   "order": -8,
+   "ld": true,
+   "ldName": {
+    "zh": "第 38 次例會",
+    "en": "38th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "江昱德：如何用 AI 協助撰寫影響力報告書；沈煒庭：公私部門如何協同合作落實永續影響力",
+    "en": "Jiang Yu-de: How to Use AI to Help Write an Impact Report; Shen Wei-ting: How the Public and Private Sectors Can Collaborate to Deliver Sustainable Impact"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260427-65.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2026-04-20-09",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "service",
+   "date": "2026-04-20",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.04.20（一）",
+    "en": "2026.04.20 (Mon)"
+   },
+   "catLabel": {
+    "zh": "服務與交流",
+    "en": "Service and Exchange"
+   },
+   "dataTitle": {
+    "zh": "支援大甲鎮瀾宮繞境垃圾分類回收",
+    "en": "Supporting Waste Sorting and Recycling at the Dajia Jenn Lann Temple Pilgrimage"
+   },
+   "big": false,
+   "h3": {
+    "zh": "支援大甲鎮瀾宮繞境垃圾分類回收",
+    "en": "Supporting Waste Sorting and Recycling at the Dajia Jenn Lann Temple Pilgrimage"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260420-64",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260420-64-s.webp",
+    "srcEn": "../../assets/img/meetings/20260420-64-s.webp"
+   },
+   "aria": {
+    "zh": "看 支援大甲鎮瀾宮繞境垃圾分類回收 的照片",
+    "en": "View photos of Supporting Waste Sorting and Recycling at the Dajia Jenn Lann Temple Pilgrimage"
+   },
+   "order": -9,
+   "ld": true,
+   "ldName": {
+    "zh": "支援大甲鎮瀾宮繞境垃圾分類回收",
+    "en": "Supporting Waste Sorting and Recycling at the Dajia Jenn Lann Temple Pilgrimage"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260420-64.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-04-19-10",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "region",
+   "date": "2026-04-19",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.04.19（日）",
+    "en": "2026.04.19 (Sun)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "地區年會",
+    "en": "District Conference"
+   },
+   "big": false,
+   "h3": {
+    "zh": "地區年會",
+    "en": "District Conference"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "第九屆地區年會｜台大體育館",
+    "en": "9th District Conference｜NTU Sports Center"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260419-62",
+     338,
+     600
+    ],
+    [
+     "20260419-63",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260419-62-s.webp",
+    "srcEn": "../../assets/img/meetings/20260419-62-s.webp"
+   },
+   "aria": {
+    "zh": "看 地區年會 的照片",
+    "en": "View photos of District Conference"
+   },
+   "order": -10,
+   "ld": true,
+   "ldName": {
+    "zh": "地區年會",
+    "en": "District Conference"
+   },
+   "ldDesc": {
+    "zh": "第九屆地區年會｜台大體育館",
+    "en": "9th District Conference｜NTU Sports Center"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260419-62.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-03-22-11",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "club",
+   "date": "2026-03-22",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.03.22（日）",
+    "en": "2026.03.22 (Sun)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "年度共識營",
+    "en": "Annual Consensus Retreat"
+   },
+   "big": true,
+   "h3": {
+    "zh": "年度共識營",
+    "en": "Annual Consensus Retreat"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "陳明勇 Vincent 帶領年度共識營",
+    "en": "Vincent Chen leads the annual consensus retreat"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260322-60",
+     400,
+     600
+    ],
+    [
+     "20260322-61",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260322-60-s.webp",
+    "srcEn": "../../assets/img/meetings/20260322-60-s.webp"
+   },
+   "aria": {
+    "zh": "看 年度共識營 的照片",
+    "en": "View photos of Annual Consensus Retreat"
+   },
+   "order": -11,
+   "ld": true,
+   "ldName": {
+    "zh": "年度共識營",
+    "en": "Annual Consensus Retreat"
+   },
+   "ldDesc": {
+    "zh": "陳明勇 Vincent 帶領年度共識營",
+    "en": "Vincent Chen leads the annual consensus retreat"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260322-60.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-03-11-12",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "club",
+   "date": "2026-03-11",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.03.11（三）",
+    "en": "2026.03.11 (Wed)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "台北永續影響力扶輪社成為和平扶輪社",
+    "en": "The Rotary Club of Taipei Sustainable Impact Becomes a Peacebuilder Club"
+   },
+   "big": true,
+   "h3": {
+    "zh": "台北永續影響力扶輪社成為和平扶輪社",
+    "en": "The Rotary Club of Taipei Sustainable Impact Becomes a Peacebuilder Club"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20260311-59",
+     600,
+     424
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260311-59-s.webp",
+    "srcEn": "../../assets/img/meetings/20260311-59-s.webp"
+   },
+   "aria": {
+    "zh": "看 台北永續影響力扶輪社成為和平扶輪社 的照片",
+    "en": "View photos of The Rotary Club of Taipei Sustainable Impact Becomes a Peacebuilder Club"
+   },
+   "order": -12,
+   "ld": true,
+   "ldName": {
+    "zh": "台北永續影響力扶輪社成為和平扶輪社",
+    "en": "The Rotary Club of Taipei Sustainable Impact Becomes a Peacebuilder Club"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260311-59.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-03-09-13",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2026-03-09",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.03.09（一）",
+    "en": "2026.03.09 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第35次例會",
+    "en": "35th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 35 次例會",
+    "en": "35th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "范逸嫻：從一粒米看見未來，ESG 農業與永續餐桌；洪昭勝：永續食堂革命",
+    "en": "Fan Yi-xian: Seeing the Future in a Grain of Rice, ESG Agriculture and the Sustainable Table; Hong Zhao-sheng: The Sustainable Canteen Revolution"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 35,
+   "gallery": [
+    [
+     "20260309-58",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260309-58-s.webp",
+    "srcEn": "../../assets/img/meetings/20260309-58-s.webp"
+   },
+   "aria": {
+    "zh": "看 第35次例會 的照片",
+    "en": "View photos of 35th Regular Meeting"
+   },
+   "order": -13,
+   "ld": true,
+   "ldName": {
+    "zh": "第 35 次例會",
+    "en": "35th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "范逸嫻：從一粒米看見未來，ESG 農業與永續餐桌；洪昭勝：永續食堂革命",
+    "en": "Fan Yi-xian: Seeing the Future in a Grain of Rice, ESG Agriculture and the Sustainable Table; Hong Zhao-sheng: The Sustainable Canteen Revolution"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260309-58.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2026-02-23-14",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2026-02-23",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.02.23（一）",
+    "en": "2026.02.23 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第34次例會",
+    "en": "34th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 34 次例會",
+    "en": "34th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "邱以慈 Joyce：循環容器計畫政策試辦；王怡晶：介紹碳大師溫室氣體盤查資訊網",
+    "en": "Qiu Yi-ci (Joyce): Pilot Policy for the Reusable Container Program; Wang Yi-jing: Introducing the Carbon Master Greenhouse Gas Inventory Information Network"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 34,
+   "gallery": [
+    [
+     "20260223-57",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260223-57-s.webp",
+    "srcEn": "../../assets/img/meetings/20260223-57-s.webp"
+   },
+   "aria": {
+    "zh": "看 第34次例會 的照片",
+    "en": "View photos of 34th Regular Meeting"
+   },
+   "order": -14,
+   "ld": true,
+   "ldName": {
+    "zh": "第 34 次例會",
+    "en": "34th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "邱以慈 Joyce：循環容器計畫政策試辦；王怡晶：介紹碳大師溫室氣體盤查資訊網",
+    "en": "Qiu Yi-ci (Joyce): Pilot Policy for the Reusable Container Program; Wang Yi-jing: Introducing the Carbon Master Greenhouse Gas Inventory Information Network"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260223-57.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2026-02-07-15",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2026-02-07",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.02.07（六）",
+    "en": "2026.02.07 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第33次例會",
+    "en": "33rd Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 33 次例會",
+    "en": "33rd Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "林偉賢：把握 5A 新時代的新商機",
+    "en": "Lin Wei-xian: Seizing New Business Opportunities in the New 5A Era"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 33,
+   "gallery": [
+    [
+     "20260207-56",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260207-56-s.webp",
+    "srcEn": "../../assets/img/meetings/20260207-56-s.webp"
+   },
+   "aria": {
+    "zh": "看 第33次例會 的照片",
+    "en": "View photos of 33rd Regular Meeting"
+   },
+   "order": -15,
+   "ld": true,
+   "ldName": {
+    "zh": "第 33 次例會",
+    "en": "33rd Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "林偉賢：把握 5A 新時代的新商機",
+    "en": "Lin Wei-xian: Seizing New Business Opportunities in the New 5A Era"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260207-56.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2026-01-19-16",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2026-01-19",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.01.19（一）",
+    "en": "2026.01.19 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第32次例會",
+    "en": "32nd Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 32 次例會",
+    "en": "32nd Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "林呈欣 P. Sean：ESG 與永續金融；黃敏菁博士 Dr. Ivy：女性的內在氣場，用精油香氛打造自信與職場魅力",
+    "en": "Lin Cheng-xin (P. Sean): ESG and Sustainable Finance; Dr. Ivy Huang: Women's Inner Aura, Using Essential Oil Fragrance to Build Confidence and Workplace Charm"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 32,
+   "gallery": [
+    [
+     "20260119-55",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260119-55-s.webp",
+    "srcEn": "../../assets/img/meetings/20260119-55-s.webp"
+   },
+   "aria": {
+    "zh": "看 第32次例會 的照片",
+    "en": "View photos of 32nd Regular Meeting"
+   },
+   "order": -16,
+   "ld": true,
+   "ldName": {
+    "zh": "第 32 次例會",
+    "en": "32nd Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "林呈欣 P. Sean：ESG 與永續金融；黃敏菁博士 Dr. Ivy：女性的內在氣場，用精油香氛打造自信與職場魅力",
+    "en": "Lin Cheng-xin (P. Sean): ESG and Sustainable Finance; Dr. Ivy Huang: Women's Inner Aura, Using Essential Oil Fragrance to Build Confidence and Workplace Charm"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260119-55.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2026-01-10-17",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2026-01-10",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2026.01.10（六）",
+    "en": "2026.01.10 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第31次例會",
+    "en": "31st Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 31 次例會",
+    "en": "31st Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "魏梅金：從盤查現況到行動藍圖，打造企業的永續影響力",
+    "en": "Wei Mei-jin: From Taking Stock of the Current State to an Action Blueprint, Building a Company's Sustainable Impact"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 31,
+   "gallery": [
+    [
+     "20260110-54",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20260110-54-s.webp",
+    "srcEn": "../../assets/img/meetings/20260110-54-s.webp"
+   },
+   "aria": {
+    "zh": "看 第31次例會 的照片",
+    "en": "View photos of 31st Regular Meeting"
+   },
+   "order": -17,
+   "ld": true,
+   "ldName": {
+    "zh": "第 31 次例會",
+    "en": "31st Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "魏梅金：從盤查現況到行動藍圖，打造企業的永續影響力",
+    "en": "Wei Mei-jin: From Taking Stock of the Current State to an Action Blueprint, Building a Company's Sustainable Impact"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20260110-54.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-12-22-18",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-12-22",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.12.22（一）",
+    "en": "2025.12.22 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第30次例會",
+    "en": "30th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 30 次例會",
+    "en": "30th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "爐邊例會",
+    "en": "Fireside meeting"
+   },
+   "topic": {
+    "zh": "攀登非洲屋脊吉力馬札羅山心得",
+    "en": "Reflections on Climbing Mount Kilimanjaro, the Roof of Africa"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 30,
+   "gallery": [
+    [
+     "20251222-50",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20251222-50-s.webp",
+    "srcEn": "../../assets/img/meetings/20251222-50-s.webp"
+   },
+   "aria": {
+    "zh": "看 第30次例會 的照片",
+    "en": "View photos of 30th Regular Meeting"
+   },
+   "order": -18,
+   "ld": true,
+   "ldName": {
+    "zh": "第 30 次例會",
+    "en": "30th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "攀登非洲屋脊吉力馬札羅山心得",
+    "en": "Reflections on Climbing Mount Kilimanjaro, the Roof of Africa"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20251222-50.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-12-13-19",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-12-13",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.12.13（六）",
+    "en": "2025.12.13 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第29次例會",
+    "en": "29th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 29 次例會",
+    "en": "29th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "陳美伶：找尋地方的美好，台灣地方創生故事分享（理事及社長當選人選舉）",
+    "en": "Chen Mei-ling: Finding the Beauty of Places, Stories of Regional Revitalization in Taiwan (Election of Directors and President-Elect)"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 29,
+   "gallery": [
+    [
+     "20251213-48",
+     424,
+     600
+    ],
+    [
+     "20251213-49",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20251213-48-s.webp",
+    "srcEn": "../../assets/img/meetings/20251213-48-s.webp"
+   },
+   "aria": {
+    "zh": "看 第29次例會 的照片",
+    "en": "View photos of 29th Regular Meeting"
+   },
+   "order": -19,
+   "ld": true,
+   "ldName": {
+    "zh": "第 29 次例會",
+    "en": "29th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "陳美伶：找尋地方的美好，台灣地方創生故事分享（理事及社長當選人選舉）",
+    "en": "Chen Mei-ling: Finding the Beauty of Places, Stories of Regional Revitalization in Taiwan (Election of Directors and President-Elect)"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20251213-48.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-11-22-20",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "club",
+   "date": "2025-11-22",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.11.22（六）",
+    "en": "2025.11.22 (Sat)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "一週年社慶會",
+    "en": "First Anniversary Celebration"
+   },
+   "big": true,
+   "h3": {
+    "zh": "一週年社慶會",
+    "en": "First Anniversary Celebration"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "台北永續影響力社授證一週年慶祝典禮",
+    "en": "First anniversary charter celebration of the Rotary Club of Taipei Sustainable Impact"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20251122-47",
+     340,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20251122-47-s.webp",
+    "srcEn": "../../assets/img/meetings/20251122-47-s.webp"
+   },
+   "aria": {
+    "zh": "看 一週年社慶會 的照片",
+    "en": "View photos of First Anniversary Celebration"
+   },
+   "order": -20,
+   "ld": true,
+   "ldName": {
+    "zh": "一週年社慶會",
+    "en": "First Anniversary Celebration"
+   },
+   "ldDesc": {
+    "zh": "台北永續影響力社授證一週年慶祝典禮",
+    "en": "First anniversary charter celebration of the Rotary Club of Taipei Sustainable Impact"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20251122-47.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-11-03-21",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-11-03",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.11.03（一）",
+    "en": "2025.11.03 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第27次例會",
+    "en": "27th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 27 次例會",
+    "en": "27th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "葉德偉 Allen Ye：ESG 循環包裝的趨勢與永續創業旅程；黃銘弘 Kole：幸福企業，高齡照顧友善職場",
+    "en": "Allen Ye (Ye De-wei): Trends in ESG Circular Packaging and a Sustainable Startup Journey; Huang Ming-hong (Kole): Happy Enterprises, Elder-Care-Friendly Workplaces"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 27,
+   "gallery": [
+    [
+     "20251103-46",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20251103-46-s.webp",
+    "srcEn": "../../assets/img/meetings/20251103-46-s.webp"
+   },
+   "aria": {
+    "zh": "看 第27次例會 的照片",
+    "en": "View photos of 27th Regular Meeting"
+   },
+   "order": -21,
+   "ld": true,
+   "ldName": {
+    "zh": "第 27 次例會",
+    "en": "27th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "葉德偉 Allen Ye：ESG 循環包裝的趨勢與永續創業旅程；黃銘弘 Kole：幸福企業，高齡照顧友善職場",
+    "en": "Allen Ye (Ye De-wei): Trends in ESG Circular Packaging and a Sustainable Startup Journey; Huang Ming-hong (Kole): Happy Enterprises, Elder-Care-Friendly Workplaces"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20251103-46.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-10-20-22",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-10-20",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.10.20（一）",
+    "en": "2025.10.20 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第26次例會",
+    "en": "26th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 26 次例會",
+    "en": "26th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "徐玉光：如何用 AI 工具，一個月內完成碳盤查；戴中興：企業如何運用 AI 邁向永續",
+    "en": "Xu Yu-guang: How to Complete a Carbon Inventory Within One Month Using AI Tools; Dai Zhong-xing: How Companies Can Use AI to Move Toward Sustainability"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 26,
+   "gallery": [
+    [
+     "20251020-45",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20251020-45-s.webp",
+    "srcEn": "../../assets/img/meetings/20251020-45-s.webp"
+   },
+   "aria": {
+    "zh": "看 第26次例會 的照片",
+    "en": "View photos of 26th Regular Meeting"
+   },
+   "order": -22,
+   "ld": true,
+   "ldName": {
+    "zh": "第 26 次例會",
+    "en": "26th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "徐玉光：如何用 AI 工具，一個月內完成碳盤查；戴中興：企業如何運用 AI 邁向永續",
+    "en": "Xu Yu-guang: How to Complete a Carbon Inventory Within One Month Using AI Tools; Dai Zhong-xing: How Companies Can Use AI to Move Toward Sustainability"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20251020-45.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-10-13-23",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-10-13",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.10.13（一）",
+    "en": "2025.10.13 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第25次例會",
+    "en": "25th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 25 次例會",
+    "en": "25th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "DG Sunny 總監公式訪問",
+    "en": "Official visit by District Governor DG Sunny"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 25,
+   "gallery": [
+    [
+     "20251013-44",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20251013-44-s.webp",
+    "srcEn": "../../assets/img/meetings/20251013-44-s.webp"
+   },
+   "aria": {
+    "zh": "看 第25次例會 的照片",
+    "en": "View photos of 25th Regular Meeting"
+   },
+   "order": -23,
+   "ld": true,
+   "ldName": {
+    "zh": "第 25 次例會",
+    "en": "25th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "DG Sunny 總監公式訪問",
+    "en": "Official visit by District Governor DG Sunny"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20251013-44.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-09-22-24",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-09-22",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.09.22（一）",
+    "en": "2025.09.22 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第24次例會",
+    "en": "24th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 24 次例會",
+    "en": "24th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "姚曼菁：魚尾峰下的彩虹；楊嘉文 Zoe：扶輪公益網，讓你隨手做公益",
+    "en": "Yao Man-jing: The Rainbow Below Fishtail Peak; Yang Jia-wen (Zoe): Rotary Charity Network, Doing Good at Your Fingertips"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 24,
+   "gallery": [
+    [
+     "20250922-43",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250922-43-s.webp",
+    "srcEn": "../../assets/img/meetings/20250922-43-s.webp"
+   },
+   "aria": {
+    "zh": "看 第24次例會 的照片",
+    "en": "View photos of 24th Regular Meeting"
+   },
+   "order": -24,
+   "ld": true,
+   "ldName": {
+    "zh": "第 24 次例會",
+    "en": "24th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "姚曼菁：魚尾峰下的彩虹；楊嘉文 Zoe：扶輪公益網，讓你隨手做公益",
+    "en": "Yao Man-jing: The Rainbow Below Fishtail Peak; Yang Jia-wen (Zoe): Rotary Charity Network, Doing Good at Your Fingertips"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250922-43.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-09-13-25",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-09-13",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.09.13（六）",
+    "en": "2025.09.13 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第23次例會",
+    "en": "23rd Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 23 次例會",
+    "en": "23rd Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "黃志湧：導覽解說｜臺北市立圖書館廣慈分館",
+    "en": "Huang Zhi-yong: Guided Tour｜Guangci Branch, Taipei Public Library"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 23,
+   "gallery": [
+    [
+     "20250913-42",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250913-42-s.webp",
+    "srcEn": "../../assets/img/meetings/20250913-42-s.webp"
+   },
+   "aria": {
+    "zh": "看 第23次例會 的照片",
+    "en": "View photos of 23rd Regular Meeting"
+   },
+   "order": -25,
+   "ld": true,
+   "ldName": {
+    "zh": "第 23 次例會",
+    "en": "23rd Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "黃志湧：導覽解說｜臺北市立圖書館廣慈分館",
+    "en": "Huang Zhi-yong: Guided Tour｜Guangci Branch, Taipei Public Library"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250913-42.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-08-18-26",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-08-18",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.08.18（一）",
+    "en": "2025.08.18 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第22次例會",
+    "en": "22nd Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 22 次例會",
+    "en": "22nd Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "禧愛社 李芸珮 PP Petty：永續品牌與永續報告書設計；黃丞隆 Rich：醫療 x 永續健康深耕計畫",
+    "en": "Li Yun-pei, PP Petty (Xi'ai Club): Sustainable Brands and Sustainability Report Design; Rich Huang: Medicine x Sustainable Health Deepening Program"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 22,
+   "gallery": [
+    [
+     "20250818-41",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250818-41-s.webp",
+    "srcEn": "../../assets/img/meetings/20250818-41-s.webp"
+   },
+   "aria": {
+    "zh": "看 第22次例會 的照片",
+    "en": "View photos of 22nd Regular Meeting"
+   },
+   "order": -26,
+   "ld": true,
+   "ldName": {
+    "zh": "第 22 次例會",
+    "en": "22nd Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "禧愛社 李芸珮 PP Petty：永續品牌與永續報告書設計；黃丞隆 Rich：醫療 x 永續健康深耕計畫",
+    "en": "Li Yun-pei, PP Petty (Xi'ai Club): Sustainable Brands and Sustainability Report Design; Rich Huang: Medicine x Sustainable Health Deepening Program"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250818-41.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-08-09-27",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-08-09",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.08.09（六）",
+    "en": "2025.08.09 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第21次例會",
+    "en": "21st Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 21 次例會",
+    "en": "21st Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "林美惠 Amy Lin：Rotary x ESG，解鎖企業永續新商機",
+    "en": "Amy Lin (Lin Mei-hui): Rotary x ESG, Unlocking New Business Opportunities in Corporate Sustainability"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 21,
+   "gallery": [
+    [
+     "20250809-40",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250809-40-s.webp",
+    "srcEn": "../../assets/img/meetings/20250809-40-s.webp"
+   },
+   "aria": {
+    "zh": "看 第21次例會 的照片",
+    "en": "View photos of 21st Regular Meeting"
+   },
+   "order": -27,
+   "ld": true,
+   "ldName": {
+    "zh": "第 21 次例會",
+    "en": "21st Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "林美惠 Amy Lin：Rotary x ESG，解鎖企業永續新商機",
+    "en": "Amy Lin (Lin Mei-hui): Rotary x ESG, Unlocking New Business Opportunities in Corporate Sustainability"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250809-40.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-07-21-28",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "meeting",
+   "date": "2025-07-21",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.07.21（一）",
+    "en": "2025.07.21 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第20次例會",
+    "en": "20th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 20 次例會",
+    "en": "20th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "紀冠宇 P. Derek：用影音講出 ESG 好故事；陳明勇 Vincent：非營利組織的永續報告書",
+    "en": "Ji Guan-yu (P. Derek): Telling Good ESG Stories Through Video; Vincent Chen: Sustainability Reports for Nonprofit Organizations"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 20,
+   "gallery": [
+    [
+     "20250721-39",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250721-39-s.webp",
+    "srcEn": "../../assets/img/meetings/20250721-39-s.webp"
+   },
+   "aria": {
+    "zh": "看 第20次例會 的照片",
+    "en": "View photos of 20th Regular Meeting"
+   },
+   "order": -28,
+   "ld": true,
+   "ldName": {
+    "zh": "第 20 次例會",
+    "en": "20th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "紀冠宇 P. Derek：用影音講出 ESG 好故事；陳明勇 Vincent：非營利組織的永續報告書",
+    "en": "Ji Guan-yu (P. Derek): Telling Good ESG Stories Through Video; Vincent Chen: Sustainability Reports for Nonprofit Organizations"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250721-39.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-07-19-29",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "service",
+   "date": "2025-07-19",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.07.19（六）",
+    "en": "2025.07.19 (Sat)"
+   },
+   "catLabel": {
+    "zh": "服務與交流",
+    "en": "Service and Exchange"
+   },
+   "dataTitle": {
+    "zh": "喜樂樂團活動發表會",
+    "en": "Joyful Orchestra Performance"
+   },
+   "big": false,
+   "h3": {
+    "zh": "喜樂樂團活動發表會",
+    "en": "Joyful Orchestra Performance"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20250719-38",
+     600,
+     416
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250719-38-s.webp",
+    "srcEn": "../../assets/img/meetings/20250719-38-s.webp"
+   },
+   "aria": {
+    "zh": "看 喜樂樂團活動發表會 的照片",
+    "en": "View photos of Joyful Orchestra Performance"
+   },
+   "order": -29,
+   "ld": true,
+   "ldName": {
+    "zh": "喜樂樂團活動發表會",
+    "en": "Joyful Orchestra Performance"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250719-38.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-07-12-30",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "service",
+   "date": "2025-07-12",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.07.12（六）",
+    "en": "2025.07.12 (Sat)"
+   },
+   "catLabel": {
+    "zh": "服務與交流",
+    "en": "Service and Exchange"
+   },
+   "dataTitle": {
+    "zh": "第19次例會淡水之旅",
+    "en": "19th Regular Meeting: Tamsui Trip"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 19 次例會｜淡水之旅",
+    "en": "19th Regular Meeting｜Tamsui Trip"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體陽光例會",
+    "en": "In-person outing meeting"
+   },
+   "topic": {
+    "zh": "淡海輕軌低碳永續之旅｜淡水",
+    "en": "Low-Carbon Sustainable Trip on the Danhai Light Rail｜Tamsui"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 19,
+   "gallery": [
+    [
+     "20250712-37",
+     600,
+     338
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250712-37-s.webp",
+    "srcEn": "../../assets/img/meetings/20250712-37-s.webp"
+   },
+   "aria": {
+    "zh": "看 第19次例會淡水之旅 的照片",
+    "en": "View photos of 19th Regular Meeting: Tamsui Trip"
+   },
+   "order": -30,
+   "ld": false
+  },
+  {
+   "id": "m-2025-07-12-31",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "club",
+   "date": "2025-07-12",
+   "undated": true,
+   "dateLabel": {
+    "zh": "2025-26 年度",
+    "en": "2025-26"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "2025-26 年度新社員宣誓",
+    "en": "2025-26 New Member Induction"
+   },
+   "big": false,
+   "h3": {
+    "zh": "2025-26 年度新社員宣誓",
+    "en": "2025-26 New Member Induction"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20250701-13",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250701-13-s.webp",
+    "srcEn": "../../assets/img/meetings/20250701-13-s.webp"
+   },
+   "aria": {
+    "zh": "看 2025-26 年度新社員宣誓 的照片",
+    "en": "View photos of 2025-26 New Member Induction"
+   },
+   "order": -31,
+   "ld": false
+  },
+  {
+   "id": "m-2025-07-12-32",
+   "source": "site",
+   "year": "2025-26",
+   "cat": "club",
+   "date": "2025-07-12",
+   "undated": true,
+   "dateLabel": {
+    "zh": "2025-26 年度",
+    "en": "2025-26"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "2025-26 年度幹部研習會",
+    "en": "2025-26 Officers' Training Seminar"
+   },
+   "big": false,
+   "h3": {
+    "zh": "2025-26 年度幹部研習會",
+    "en": "2025-26 Officers' Training Seminar"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "地區",
+    "en": "District"
+   },
+   "topic": {
+    "zh": "2025-26 年度國際扶輪 3481 地區訓練講習會（DTA）",
+    "en": "2025-26 Rotary International District 3481 Training Assembly (DTA)"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20250701-12",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250701-12-s.webp",
+    "srcEn": "../../assets/img/meetings/20250701-12-s.webp"
+   },
+   "aria": {
+    "zh": "看 2025-26 年度幹部研習會 的照片",
+    "en": "View photos of 2025-26 Officers' Training Seminar"
+   },
+   "order": -32,
+   "ld": true,
+   "ldName": {
+    "zh": "第 19 次例會淡水之旅",
+    "en": "19th Regular Meeting: Tamsui Trip"
+   },
+   "ldDesc": {
+    "zh": "淡海輕軌低碳永續之旅｜淡水",
+    "en": "Low-Carbon Sustainable Trip on the Danhai Light Rail｜Tamsui"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250712-37.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-06-27-33",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "club",
+   "date": "2025-06-27",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.06.27（五）",
+    "en": "2025.06.27 (Fri)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "年度感恩餐會",
+    "en": "Annual Thanksgiving Dinner"
+   },
+   "big": true,
+   "h3": {
+    "zh": "年度感恩餐會",
+    "en": "Annual Thanksgiving Dinner"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "活動",
+    "en": "Event"
+   },
+   "topic": {
+    "zh": "年度感恩餐會暨喜樂樂團成果發表會｜大直典華",
+    "en": "Annual Thanksgiving Dinner and Joyful Orchestra Showcase｜Denwell Dazhi"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20250627-35",
+     600,
+     490
+    ],
+    [
+     "20250627-36",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250627-35-s.webp",
+    "srcEn": "../../assets/img/meetings/20250627-35-s.webp"
+   },
+   "aria": {
+    "zh": "看 年度感恩餐會 的照片",
+    "en": "View photos of Annual Thanksgiving Dinner"
+   },
+   "order": -33,
+   "ld": true,
+   "ldName": {
+    "zh": "年度感恩餐會",
+    "en": "Annual Thanksgiving Dinner"
+   },
+   "ldDesc": {
+    "zh": "年度感恩餐會暨喜樂樂團成果發表會｜大直典華",
+    "en": "Annual Thanksgiving Dinner and Joyful Orchestra Showcase｜Denwell Dazhi"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250627-35.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-06-23-34",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-06-23",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.06.23（一）",
+    "en": "2025.06.23 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第18次例會",
+    "en": "18th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 18 次例會",
+    "en": "18th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "林修緯 Wayne：財商房產活化，自住房也能收租；黃世祿 Derek：我經營的永續電子平台介紹",
+    "en": "Wayne Lin: Revitalizing Property with Financial Intelligence, Your Own Home Can Also Earn Rent; Derek Huang: An Introduction to the Sustainable E-Platform I Run"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 18,
+   "gallery": [
+    [
+     "20250623-34",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250623-34-s.webp",
+    "srcEn": "../../assets/img/meetings/20250623-34-s.webp"
+   },
+   "aria": {
+    "zh": "看 第18次例會 的照片",
+    "en": "View photos of 18th Regular Meeting"
+   },
+   "order": -34,
+   "ld": true,
+   "ldName": {
+    "zh": "第 18 次例會",
+    "en": "18th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "林修緯 Wayne：財商房產活化，自住房也能收租；黃世祿 Derek：我經營的永續電子平台介紹",
+    "en": "Wayne Lin: Revitalizing Property with Financial Intelligence, Your Own Home Can Also Earn Rent; Derek Huang: An Introduction to the Sustainable E-Platform I Run"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250623-34.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-06-07-35",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-06-07",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.06.07（六）",
+    "en": "2025.06.07 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第17次例會",
+    "en": "17th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 17 次例會",
+    "en": "17th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "聯合例會",
+    "en": "Joint meeting"
+   },
+   "topic": {
+    "zh": "與台北台美社聯合例會｜鄭家鐘（台新銀行文化藝術基金會董事長）：藝術給人生下半場的備忘錄",
+    "en": "Joint meeting with the Rotary Club of Taipei Taimei｜Zheng Jia-zhong (Chairman, Taishin Bank Foundation for Arts and Culture): Art's Memo for the Second Half of Life"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 17,
+   "gallery": [
+    [
+     "20250607-33",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250607-33-s.webp",
+    "srcEn": "../../assets/img/meetings/20250607-33-s.webp"
+   },
+   "aria": {
+    "zh": "看 第17次例會 的照片",
+    "en": "View photos of 17th Regular Meeting"
+   },
+   "order": -35,
+   "ld": true,
+   "ldName": {
+    "zh": "第 17 次例會",
+    "en": "17th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "與台北台美社聯合例會｜鄭家鐘（台新銀行文化藝術基金會董事長）：藝術給人生下半場的備忘錄",
+    "en": "Joint meeting with the Rotary Club of Taipei Taimei｜Zheng Jia-zhong (Chairman, Taishin Bank Foundation for Arts and Culture): Art's Memo for the Second Half of Life"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250607-33.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-05-26-36",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-05-26",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.05.26（一）",
+    "en": "2025.05.26 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第16次例會",
+    "en": "16th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 16 次例會",
+    "en": "16th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "吳淑玲 Annie：永續 CHILL 一下，從 CSR 幕僚到講師的永續實踐；樊世方 Gordon：碳權如何引領我們邁向淨零未來",
+    "en": "Wu Shu-ling (Annie): Chill Out with Sustainability, Sustainability Practice from CSR Staff to Lecturer; Fan Shi-fang (Gordon): How Carbon Credits Lead Us Toward a Net-Zero Future"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 16,
+   "gallery": [
+    [
+     "20250526-32",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250526-32-s.webp",
+    "srcEn": "../../assets/img/meetings/20250526-32-s.webp"
+   },
+   "aria": {
+    "zh": "看 第16次例會 的照片",
+    "en": "View photos of 16th Regular Meeting"
+   },
+   "order": -36,
+   "ld": true,
+   "ldName": {
+    "zh": "第 16 次例會",
+    "en": "16th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "吳淑玲 Annie：永續 CHILL 一下，從 CSR 幕僚到講師的永續實踐；樊世方 Gordon：碳權如何引領我們邁向淨零未來",
+    "en": "Wu Shu-ling (Annie): Chill Out with Sustainability, Sustainability Practice from CSR Staff to Lecturer; Fan Shi-fang (Gordon): How Carbon Credits Lead Us Toward a Net-Zero Future"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250526-32.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-05-10-37",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "region",
+   "date": "2025-05-10",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.05.10（六）",
+    "en": "2025.05.10 (Sat)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "地區年會",
+    "en": "District Conference"
+   },
+   "big": false,
+   "h3": {
+    "zh": "地區年會",
+    "en": "District Conference"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "地區",
+    "en": "District"
+   },
+   "topic": {
+    "zh": "2024-25 年度 3481 地區年會｜圓山大飯店",
+    "en": "2024-25 District 3481 Conference｜The Grand Hotel Taipei"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20250510-31",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250510-31-s.webp",
+    "srcEn": "../../assets/img/meetings/20250510-31-s.webp"
+   },
+   "aria": {
+    "zh": "看 地區年會 的照片",
+    "en": "View photos of District Conference"
+   },
+   "order": -37,
+   "ld": true,
+   "ldName": {
+    "zh": "地區年會",
+    "en": "District Conference"
+   },
+   "ldDesc": {
+    "zh": "2024-25 年度 3481 地區年會｜圓山大飯店",
+    "en": "2024-25 District 3481 Conference｜The Grand Hotel Taipei"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250510-31.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-04-27-38",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "service",
+   "date": "2025-04-27",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.04.27（日）",
+    "en": "2025.04.27 (Sun)"
+   },
+   "catLabel": {
+    "zh": "服務與交流",
+    "en": "Service and Exchange"
+   },
+   "dataTitle": {
+    "zh": "音樂發表會",
+    "en": "Music Recital"
+   },
+   "big": false,
+   "h3": {
+    "zh": "音樂發表會",
+    "en": "Music Recital"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "活動",
+    "en": "Event"
+   },
+   "topic": {
+    "zh": "喜樂樂團主辦｜日語瘋音樂發表會",
+    "en": "Hosted by the Joyful Orchestra｜Japanese Song Craze Music Recital"
+   },
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20250427-29",
+     438,
+     600
+    ],
+    [
+     "20250427-30",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250427-29-s.webp",
+    "srcEn": "../../assets/img/meetings/20250427-29-s.webp"
+   },
+   "aria": {
+    "zh": "看 音樂發表會 的照片",
+    "en": "View photos of Music Recital"
+   },
+   "order": -38,
+   "ld": true,
+   "ldName": {
+    "zh": "音樂發表會",
+    "en": "Music Recital"
+   },
+   "ldDesc": {
+    "zh": "喜樂樂團主辦｜日語瘋音樂發表會",
+    "en": "Hosted by the Joyful Orchestra｜Japanese Song Craze Music Recital"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250427-29.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-04-21-39",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-04-21",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.04.21（一）",
+    "en": "2025.04.21 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第14次例會",
+    "en": "14th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 14 次例會",
+    "en": "14th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "劉彥琳 Grace：失智路上你和我；李琪 Vicky：DEI 女力綻放，淡水女路案例分享",
+    "en": "Grace Liu: You and Me on the Road of Dementia; Vicky Lee: DEI and Women's Power in Bloom, a Case Study of the Tamsui Women's Path"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 14,
+   "gallery": [
+    [
+     "20250421-28",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250421-28-s.webp",
+    "srcEn": "../../assets/img/meetings/20250421-28-s.webp"
+   },
+   "aria": {
+    "zh": "看 第14次例會 的照片",
+    "en": "View photos of 14th Regular Meeting"
+   },
+   "order": -39,
+   "ld": true,
+   "ldName": {
+    "zh": "第 14 次例會",
+    "en": "14th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "劉彥琳 Grace：失智路上你和我；李琪 Vicky：DEI 女力綻放，淡水女路案例分享",
+    "en": "Grace Liu: You and Me on the Road of Dementia; Vicky Lee: DEI and Women's Power in Bloom, a Case Study of the Tamsui Women's Path"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250421-28.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-04-12-40",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "region",
+   "date": "2025-04-12",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.04.12（六）",
+    "en": "2025.04.12 (Sat)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "第13次例會暨聯合例會",
+    "en": "13th Regular Meeting and Joint Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 13 次例會｜聯合例會",
+    "en": "13th Regular Meeting｜Joint Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "聯合例會",
+    "en": "Joint meeting"
+   },
+   "topic": {
+    "zh": "與台北台美社聯合例會｜鄭雲龍（身體智慧執行長）：健康自「脊」來",
+    "en": "Joint meeting with the Rotary Club of Taipei Taimei｜Zheng Yun-long (CEO of Body Wisdom): Health Comes from the &quot;Spine&quot;"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 13,
+   "gallery": [
+    [
+     "20250412-26",
+     424,
+     600
+    ],
+    [
+     "20250412-27",
+     600,
+     282
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250412-26-s.webp",
+    "srcEn": "../../assets/img/meetings/20250412-26-s.webp"
+   },
+   "aria": {
+    "zh": "看 第13次例會暨聯合例會 的照片",
+    "en": "View photos of 13th Regular Meeting and Joint Meeting"
+   },
+   "order": -40,
+   "ld": true,
+   "ldName": {
+    "zh": "第 13 次例會暨聯合例會",
+    "en": "13th Regular Meeting and Joint Meeting"
+   },
+   "ldDesc": {
+    "zh": "與台北台美社聯合例會｜鄭雲龍（身體智慧執行長）：健康自「脊」來",
+    "en": "Joint meeting with the Rotary Club of Taipei Taimei｜Zheng Yun-long (CEO of Body Wisdom): Health Comes from the \"Spine\""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250412-26.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-03-24-41",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-03-24",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.03.24（一）",
+    "en": "2025.03.24 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第12次例會",
+    "en": "12th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 12 次例會",
+    "en": "12th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "陳明勇 Vincent：對話引導，看見永續影響力；卓芳玉 Angel：打造永續綠色香氛生活的美好",
+    "en": "Vincent Chen: Facilitating Dialogue to See Sustainable Impact; Zhuo Fang-yu (Angel): Creating the Beauty of a Sustainable Green Fragrance Lifestyle"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 12,
+   "gallery": [
+    [
+     "20250324-25",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250324-25-s.webp",
+    "srcEn": "../../assets/img/meetings/20250324-25-s.webp"
+   },
+   "aria": {
+    "zh": "看 第12次例會 的照片",
+    "en": "View photos of 12th Regular Meeting"
+   },
+   "order": -41,
+   "ld": true,
+   "ldName": {
+    "zh": "第 12 次例會",
+    "en": "12th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "陳明勇 Vincent：對話引導，看見永續影響力；卓芳玉 Angel：打造永續綠色香氛生活的美好",
+    "en": "Vincent Chen: Facilitating Dialogue to See Sustainable Impact; Zhuo Fang-yu (Angel): Creating the Beauty of a Sustainable Green Fragrance Lifestyle"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250324-25.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-03-06-42",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "region",
+   "date": "2025-03-06",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.03.06（四）",
+    "en": "2025.03.06 (Thu)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "第11次例會暨聯合例會",
+    "en": "11th Regular Meeting and Joint Meeting"
+   },
+   "big": true,
+   "h3": {
+    "zh": "第 11 次例會｜聯合例會",
+    "en": "11th Regular Meeting｜Joint Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "聯合例會",
+    "en": "Joint meeting"
+   },
+   "topic": {
+    "zh": "扶輪社聯合例會 x 公益服務 x 社會影響力論壇｜施振榮：企業暨社會永續發展；黃正忠：公益服務與社會影響力",
+    "en": "Rotary Joint Meeting x Public Service x Social Impact Forum｜Stan Shih: Sustainable Development of Business and Society; Huang Zheng-zhong: Public Service and Social Impact"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 11,
+   "gallery": [
+    [
+     "20250306-19",
+     424,
+     600
+    ],
+    [
+     "20250306-20",
+     600,
+     450
+    ],
+    [
+     "20250306-21",
+     600,
+     450
+    ],
+    [
+     "20250306-22",
+     600,
+     452
+    ],
+    [
+     "20250306-23",
+     338,
+     600
+    ],
+    [
+     "20250306-24",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250306-19-s.webp",
+    "srcEn": "../../assets/img/meetings/20250306-19-s.webp"
+   },
+   "aria": {
+    "zh": "看 第11次例會暨聯合例會 的照片",
+    "en": "View photos of 11th Regular Meeting and Joint Meeting"
+   },
+   "order": -42,
+   "ld": true,
+   "ldName": {
+    "zh": "第 11 次例會暨聯合例會",
+    "en": "11th Regular Meeting and Joint Meeting"
+   },
+   "ldDesc": {
+    "zh": "扶輪社聯合例會 x 公益服務 x 社會影響力論壇｜施振榮：企業暨社會永續發展；黃正忠：公益服務與社會影響力",
+    "en": "Rotary Joint Meeting x Public Service x Social Impact Forum｜Stan Shih: Sustainable Development of Business and Society; Huang Zheng-zhong: Public Service and Social Impact"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250306-19.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-02-24-43",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-02-24",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.02.24（一）",
+    "en": "2025.02.24 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第10次例會",
+    "en": "10th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 10 次例會",
+    "en": "10th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "高清坊 James：2025 高齡住宅趨勢與迷思；林映如 Lisa：如何利用碳手印，提升品牌綠色影響力",
+    "en": "James Gao: 2025 Senior Housing Trends and Myths; Lisa Lin: How to Use the Carbon Handprint to Raise a Brand's Green Impact"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 10,
+   "gallery": [
+    [
+     "20250225-18",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250225-18-s.webp",
+    "srcEn": "../../assets/img/meetings/20250225-18-s.webp"
+   },
+   "aria": {
+    "zh": "看 第10次例會 的照片",
+    "en": "View photos of 10th Regular Meeting"
+   },
+   "order": -43,
+   "ld": true,
+   "ldName": {
+    "zh": "第 10 次例會",
+    "en": "10th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "高清坊 James：2025 高齡住宅趨勢與迷思；林映如 Lisa：如何利用碳手印，提升品牌綠色影響力",
+    "en": "James Gao: 2025 Senior Housing Trends and Myths; Lisa Lin: How to Use the Carbon Handprint to Raise a Brand's Green Impact"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250225-18.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2025-02-12-44",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-02-12",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.02.12（三）",
+    "en": "2025.02.12 (Wed)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第9次例會",
+    "en": "9th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 9 次例會",
+    "en": "9th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "呂慶龍（前駐法大使）：多些理性智慧看世界，挑戰與機會",
+    "en": "Lu Ching-long (Former Ambassador to France): Seeing the World with More Rational Wisdom, Challenges and Opportunities"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 9,
+   "gallery": [
+    [
+     "20250212-17",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250212-17-s.webp",
+    "srcEn": "../../assets/img/meetings/20250212-17-s.webp"
+   },
+   "aria": {
+    "zh": "看 第9次例會 的照片",
+    "en": "View photos of 9th Regular Meeting"
+   },
+   "order": -44,
+   "ld": true,
+   "ldName": {
+    "zh": "第 9 次例會",
+    "en": "9th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "呂慶龍（前駐法大使）：多些理性智慧看世界，挑戰與機會",
+    "en": "Lu Ching-long (Former Ambassador to France): Seeing the World with More Rational Wisdom, Challenges and Opportunities"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250212-17.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2025-01-04-45",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2025-01-04",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2025.01.04（六）",
+    "en": "2025.01.04 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第7次例會公式訪問",
+    "en": "7th Regular Meeting: Official Visit"
+   },
+   "big": true,
+   "h3": {
+    "zh": "第 7 次例會｜總監公式訪問",
+    "en": "7th Regular Meeting｜District Governor's Official Visit"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "劉影梅 DG HEALTHY（3481 地區總監）：如何透過參與扶輪來擴大醫護專業領域的永續影響力",
+    "en": "Liu Ying-mei, DG HEALTHY (District Governor, District 3481): How to Expand the Sustainable Impact of the Medical and Nursing Professions Through Rotary Participation"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 7,
+   "gallery": [
+    [
+     "20250104-14",
+     424,
+     600
+    ],
+    [
+     "20250104-15",
+     600,
+     451
+    ],
+    [
+     "20250104-16",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20250104-14-s.webp",
+    "srcEn": "../../assets/img/meetings/20250104-14-s.webp"
+   },
+   "aria": {
+    "zh": "看 第7次例會公式訪問 的照片",
+    "en": "View photos of 7th Regular Meeting: Official Visit"
+   },
+   "order": -45,
+   "ld": true,
+   "ldName": {
+    "zh": "第 7 次例會公式訪問",
+    "en": "7th Regular Meeting: Official Visit"
+   },
+   "ldDesc": {
+    "zh": "劉影梅 DG HEALTHY（3481 地區總監）：如何透過參與扶輪來擴大醫護專業領域的永續影響力",
+    "en": "Liu Ying-mei, DG HEALTHY (District Governor, District 3481): How to Expand the Sustainable Impact of the Medical and Nursing Professions Through Rotary Participation"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20250104-14.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-12-28-46",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "region",
+   "date": "2024-12-28",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.12.28（六）",
+    "en": "2024.12.28 (Sat)"
+   },
+   "catLabel": {
+    "zh": "地區與國際",
+    "en": "District and International"
+   },
+   "dataTitle": {
+    "zh": "地區扶輪日活動",
+    "en": "District Rotary Day Event"
+   },
+   "big": false,
+   "h3": {
+    "zh": "地區扶輪日活動",
+    "en": "District Rotary Day Event"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20241228-11",
+     600,
+     449
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20241228-11-s.webp",
+    "srcEn": "../../assets/img/meetings/20241228-11-s.webp"
+   },
+   "aria": {
+    "zh": "看 地區扶輪日活動 的照片",
+    "en": "View photos of District Rotary Day Event"
+   },
+   "order": -46,
+   "ld": true,
+   "ldName": {
+    "zh": "地區扶輪日活動",
+    "en": "District Rotary Day Event"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20241228-11.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-12-23-47",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2024-12-23",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.12.23（一）",
+    "en": "2024.12.23 (Mon)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第6次例會",
+    "en": "6th Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 6 次例會",
+    "en": "6th Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online meeting"
+   },
+   "topic": {
+    "zh": "郭麗琴 DORIS（金湛海外遊學創辦人）：菲律賓遊學實務及趣談",
+    "en": "Guo Li-qin (DORIS), Founder of Jinzhan Overseas Study Tours: Practicalities and Fun Stories of Study Tours in the Philippines"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 6,
+   "gallery": [
+    [
+     "20241223-10",
+     424,
+     600
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20241223-10-s.webp",
+    "srcEn": "../../assets/img/meetings/20241223-10-s.webp"
+   },
+   "aria": {
+    "zh": "看 第6次例會 的照片",
+    "en": "View photos of 6th Regular Meeting"
+   },
+   "order": -47,
+   "ld": true,
+   "ldName": {
+    "zh": "第 6 次例會",
+    "en": "6th Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "郭麗琴 DORIS（金湛海外遊學創辦人）：菲律賓遊學實務及趣談",
+    "en": "Guo Li-qin (DORIS), Founder of Jinzhan Overseas Study Tours: Practicalities and Fun Stories of Study Tours in the Philippines"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20241223-10.webp",
+   "ldOnline": true
+  },
+  {
+   "id": "m-2024-12-07-48",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2024-12-07",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.12.07（六）",
+    "en": "2024.12.07 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "永力爐邊例會",
+    "en": "Club Fireside Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "永力爐邊例會",
+    "en": "Club Fireside Meeting"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20241207-09",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20241207-09-s.webp",
+    "srcEn": "../../assets/img/meetings/20241207-09-s.webp"
+   },
+   "aria": {
+    "zh": "看 永力爐邊例會 的照片",
+    "en": "View photos of Club Fireside Meeting"
+   },
+   "order": -48,
+   "ld": true,
+   "ldName": {
+    "zh": "永力爐邊例會",
+    "en": "Club Fireside Meeting"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20241207-09.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-11-26-49",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "club",
+   "date": "2024-11-26",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.11.26（二）",
+    "en": "2024.11.26 (Tue)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "創社授證典禮",
+    "en": "Charter Ceremony"
+   },
+   "big": true,
+   "h3": {
+    "zh": "創社授證典禮",
+    "en": "Charter Ceremony"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20241126-07",
+     600,
+     449
+    ],
+    [
+     "20241126-08",
+     600,
+     449
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20241126-07-s.webp",
+    "srcEn": "../../assets/img/meetings/20241126-07-s.webp"
+   },
+   "aria": {
+    "zh": "看 創社授證典禮 的照片",
+    "en": "View photos of Charter Ceremony"
+   },
+   "order": -49,
+   "ld": true,
+   "ldName": {
+    "zh": "創社授證典禮",
+    "en": "Charter Ceremony"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20241126-07.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-11-21-50",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "club",
+   "date": "2024-11-21",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.11.21（四）",
+    "en": "2024.11.21 (Thu)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "台北永續影響力扶輪社成立證書",
+    "en": "Charter Certificate of the Rotary Club of Taipei Sustainable Impact"
+   },
+   "big": true,
+   "h3": {
+    "zh": "台北永續影響力扶輪社成立證書",
+    "en": "Charter Certificate of the Rotary Club of Taipei Sustainable Impact"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20241121-06",
+     600,
+     420
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20241121-06-s.webp",
+    "srcEn": "../../assets/img/meetings/20241121-06-s.webp"
+   },
+   "aria": {
+    "zh": "看 台北永續影響力扶輪社成立證書 的照片",
+    "en": "View photos of Charter Certificate of the Rotary Club of Taipei Sustainable Impact"
+   },
+   "order": -50,
+   "ld": true,
+   "ldName": {
+    "zh": "台北永續影響力扶輪社成立證書",
+    "en": "Charter Certificate of the Rotary Club of Taipei Sustainable Impact"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20241121-06.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-11-09-51",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2024-11-09",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.11.09（六）",
+    "en": "2024.11.09 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "永力臨時社第三次例會",
+    "en": "Third Regular Meeting of the Provisional Club"
+   },
+   "big": false,
+   "h3": {
+    "zh": "永力臨時社第三次例會",
+    "en": "Third Regular Meeting of the Provisional Club"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20241109-05",
+     600,
+     451
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20241109-05-s.webp",
+    "srcEn": "../../assets/img/meetings/20241109-05-s.webp"
+   },
+   "aria": {
+    "zh": "看 永力臨時社第三次例會 的照片",
+    "en": "View photos of Third Regular Meeting of the Provisional Club"
+   },
+   "order": -51,
+   "ld": true,
+   "ldName": {
+    "zh": "永力臨時社第三次例會",
+    "en": "Third Regular Meeting of the Provisional Club"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20241109-05.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-10-26-52",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2024-10-26",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.10.26（六）",
+    "en": "2024.10.26 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "第2次例會",
+    "en": "2nd Regular Meeting"
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 2 次例會",
+    "en": "2nd Regular Meeting"
+   },
+   "h3Html": true,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person meeting"
+   },
+   "topic": {
+    "zh": "黃永輝 PDG APPS（3481 地區前總監）：如何撰寫有影響力的服務計畫",
+    "en": "Huang Yong-hui, PDG APPS (Past District Governor, District 3481): How to Write an Impactful Service Project"
+   },
+   "topicHtml": true,
+   "noFirst": true,
+   "no": 2,
+   "gallery": [
+    [
+     "20241026-03",
+     424,
+     600
+    ],
+    [
+     "20241026-04",
+     600,
+     449
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20241026-03-s.webp",
+    "srcEn": "../../assets/img/meetings/20241026-03-s.webp"
+   },
+   "aria": {
+    "zh": "看 第2次例會 的照片",
+    "en": "View photos of 2nd Regular Meeting"
+   },
+   "order": -52,
+   "ld": true,
+   "ldName": {
+    "zh": "第 2 次例會",
+    "en": "2nd Regular Meeting"
+   },
+   "ldDesc": {
+    "zh": "黃永輝 PDG APPS（3481 地區前總監）：如何撰寫有影響力的服務計畫",
+    "en": "Huang Yong-hui, PDG APPS (Past District Governor, District 3481): How to Write an Impactful Service Project"
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20241026-03.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-09-28-53",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "meeting",
+   "date": "2024-09-28",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.09.28（六）",
+    "en": "2024.09.28 (Sat)"
+   },
+   "catLabel": {
+    "zh": "例會",
+    "en": "Regular Meetings"
+   },
+   "dataTitle": {
+    "zh": "永力臨時社第一次例會",
+    "en": "First Regular Meeting of the Provisional Club"
+   },
+   "big": false,
+   "h3": {
+    "zh": "永力臨時社第一次例會",
+    "en": "First Regular Meeting of the Provisional Club"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20240928-02",
+     600,
+     451
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20240928-02-s.webp",
+    "srcEn": "../../assets/img/meetings/20240928-02-s.webp"
+   },
+   "aria": {
+    "zh": "看 永力臨時社第一次例會 的照片",
+    "en": "View photos of First Regular Meeting of the Provisional Club"
+   },
+   "order": -53,
+   "ld": true,
+   "ldName": {
+    "zh": "永力臨時社第一次例會",
+    "en": "First Regular Meeting of the Provisional Club"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20240928-02.webp",
+   "ldOnline": false
+  },
+  {
+   "id": "m-2024-08-20-54",
+   "source": "site",
+   "year": "2024-25",
+   "cat": "club",
+   "date": "2024-08-20",
+   "undated": false,
+   "dateLabel": {
+    "zh": "2024.08.20（二）",
+    "en": "2024.08.20 (Tue)"
+   },
+   "catLabel": {
+    "zh": "社務大事",
+    "en": "Club Milestones"
+   },
+   "dataTitle": {
+    "zh": "永力社創社發起人會議",
+    "en": "Club Founders' Meeting"
+   },
+   "big": true,
+   "h3": {
+    "zh": "永力社創社發起人會議",
+    "en": "Club Founders' Meeting"
+   },
+   "h3Html": true,
+   "topicType": null,
+   "topic": null,
+   "topicHtml": true,
+   "noFirst": false,
+   "gallery": [
+    [
+     "20240820-01",
+     600,
+     450
+    ]
+   ],
+   "thumb": {
+    "kind": "gallery",
+    "src": "../assets/img/meetings/20240820-01-s.webp",
+    "srcEn": "../../assets/img/meetings/20240820-01-s.webp"
+   },
+   "aria": {
+    "zh": "看 永力社創社發起人會議 的照片",
+    "en": "View photos of Club Founders' Meeting"
+   },
+   "order": -54,
+   "ld": true,
+   "ldName": {
+    "zh": "永力社創社發起人會議",
+    "en": "Club Founders' Meeting"
+   },
+   "ldDesc": {
+    "zh": "",
+    "en": ""
+   },
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/20240820-01.webp",
+   "ldOnline": false
+  }
+ ]
+}
