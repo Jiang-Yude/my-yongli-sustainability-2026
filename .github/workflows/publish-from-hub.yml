@@ -145,7 +145,7 @@ jobs:
           body = json.dumps({"status": "live", "pendingAt": st.get("pendingAt"), "run": os.environ["RUN_URL"],
                              "message": "已部署" if os.environ.get("CHANGED") == "true" else "已部署（內容沒有變化）"}).encode()
           req = urllib.request.Request(os.environ["HUB_URL"] + "/api/site/export", data=body, method="POST",
-                                       headers={"Authorization": "Bearer " + os.environ["SITE_EXPORT_TOKEN"], "content-type": "application/json"})
+                                       headers={"Authorization": "Bearer " + os.environ["SITE_EXPORT_TOKEN"], "content-type": "application/json", "User-Agent": "rctsi-site-sync"})
           print(urllib.request.urlopen(req, timeout=30).read().decode())
           PY
 
@@ -160,6 +160,6 @@ jobs:
           body = json.dumps({"status": "failed", "pendingAt": os.environ.get("PENDING_AT") or None, "run": os.environ["RUN_URL"],
                              "message": "自動發布失敗，已通知管理員，下一輪會再試"}).encode()
           req = urllib.request.Request(os.environ["HUB_URL"] + "/api/site/export", data=body, method="POST",
-                                       headers={"Authorization": "Bearer " + os.environ["SITE_EXPORT_TOKEN"], "content-type": "application/json"})
+                                       headers={"Authorization": "Bearer " + os.environ["SITE_EXPORT_TOKEN"], "content-type": "application/json", "User-Agent": "rctsi-site-sync"})
           print(urllib.request.urlopen(req, timeout=30).read().decode())
           PY
