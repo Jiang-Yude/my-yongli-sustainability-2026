@@ -28,3 +28,7 @@ cloudflare/public/
 cloudflare/.dev.vars
 cloudflare/.wrangler/
 .wrangler/
+
+# Python 快取（自動發布每次都會重產，不進 git）
+__pycache__/
+*.pyc
