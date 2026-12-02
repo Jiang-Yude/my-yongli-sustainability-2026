@@ -44,13 +44,20 @@ jobs:
       - name: 有沒有待發布
         id: pending
         run: |
+          if [ -z "$SITE_EXPORT_TOKEN" ]; then echo "::notice::還沒設 SITE_EXPORT_TOKEN，先不動"; echo "pending=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           out=$(python3 v7/_build/sync_hub.py --check)
           echo "$out"
           echo "$out" >> "$GITHUB_OUTPUT"
 
       - name: 決定要不要跑
         id: go
-        run: echo "run=${{ steps.pending.outputs.pending == 'true' || inputs.force == true }}" >> "$GITHUB_OUTPUT"
+        env:
+          HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          want="${{ steps.pending.outputs.pending == 'true' || inputs.force == true }}"
+          # 部署金鑰還沒設：有待發布也先不跑（待發布會留著，設好金鑰的下一輪自動補上）
+          if [ "$want" = true ] && [ "$HAS_CF" != true ]; then echo "::warning::有待發布，但還沒設 CLOUDFLARE_API_TOKEN"; want=false; fi
+          echo "run=$want" >> "$GITHUB_OUTPUT"
 
       - name: 準備 Python
         if: steps.go.outputs.run == 'true'
