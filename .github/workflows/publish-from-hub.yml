@@ -100,6 +100,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
+          npm ci --silent   # Functions 打包要用 repo 根目錄的套件（例如 @anthropic-ai/sdk）
           cd cloudflare && ./build.sh
           npx --yes wrangler@4 pages deploy public --project-name 3481rctsi --branch main --commit-dirty=true
 
