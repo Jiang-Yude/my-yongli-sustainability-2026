@@ -311,7 +311,7 @@ def head_block(lang, tree_rel, title_text, content="", rel=""):
     if tree_rel == "index.html":
         org = {"@context": "https://schema.org", "@type": "Organization",
                "name": "Rotary Club of Taipei Sustainable Impact",
-               "alternateName": ["台北永續影響力扶輪社", "永力社"],
+               "alternateName": ["台北永續影響力扶輪社", "永力社", "永力扶輪社"],
                "url": BASE_URL + "/", "logo": DEFAULT_IMAGE, "foundingDate": "2024",
                "parentOrganization": {"@type": "Organization", "name": "Rotary International District 3481"}}
         lines.append('<script type="application/ld+json">'
