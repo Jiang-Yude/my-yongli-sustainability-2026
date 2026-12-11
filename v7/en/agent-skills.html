@@ -41,7 +41,7 @@
 <section class="profile-section"> <div class="container">
   <h2>What each role can do</h2>
   <p>Roles come from the Google sign-in on the Events Hub and are assigned by the president or the site owner. Your AI cannot claim a role: after connecting, it reads <code>/api/me</code> with the helper tool, then <code>/api/site/profile</code> to see whether you are linked to a profile page (<code>slug</code> must not be null).</p>
-  <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.95rem;line-height:1.7;">
+  <style>.role-table td:first-child,.role-table th:first-child{min-width:6.5em}.role-table td:last-child,.role-table th:last-child{min-width:7.5em}@media(max-width:600px){.role-table{min-width:560px}}</style><div style="overflow-x:auto;"><table class="role-table" style="width:100%;border-collapse:collapse;font-size:0.95rem;line-height:1.7;">
     <thead><tr style="border-bottom:2px solid var(--line,#ddd);text-align:left;"><th style="padding:8px;">Role</th><th style="padding:8px;">Your AI can</th><th style="padding:8px;">Guide section</th></tr></thead>
     <tbody>
       <tr style="border-bottom:1px solid var(--line,#eee);"><td style="padding:8px;">Guest, or member without a linked profile</td><td style="padding:8px;">Read the site and summarize it for you. It cannot change anything yet.</td><td style="padding:8px;">"你能做什麼"</td></tr>
