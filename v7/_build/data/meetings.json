@@ -3583,6 +3583,51 @@
    },
    "ldImage": "https://rctsi.3481.org/assets/img/meetings/20240820-01.webp",
    "ldOnline": false
+  },
+  {
+   "id": "hub-ev-1c6bb808fdac",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-12-12",
+   "dataTitle": {
+    "zh": "第 53 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 53 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person Meeting"
+   },
+   "topic": {
+    "zh": "主講：申心蓓（無限維度管理顧問公司 創辦人）／講題：循環雙法修正後，誰能掌握下一波循環經濟商機？\n時間：12/12（六）11:30 開放用餐，13:00 例會開始，14:00 結束\n地點：育成蕃薯藤餐廳（台北市大安區建國南路一段181號，建國高架橋下）",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": false,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 53,
+   "gallery": [
+    [
+     "hub/8dedc6c468ed3467",
+     599,
+     600
+    ],
+    [
+     "hub/8e4a7c325b39058f",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/8dedc6c468ed3467.webp"
   }
  ]
 }
