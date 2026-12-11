@@ -3585,6 +3585,366 @@
    "ldOnline": false
   },
   {
+   "id": "hub-ev-e72c67e128fe",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-07-11",
+   "dataTitle": {
+    "zh": "第 43 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 43 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online Meeting"
+   },
+   "topic": {
+    "zh": "主講：黃嵩衡（嵩諺國際企業有限公司負責人、信息場決策顧問）／講題：覺者人生—覺察框架-覺知微異-覺悟真實\n時間：7/11（六）19:30 線上聯誼，20:00 例會開始，21:00 結束\n地點：ZOOM 線上例會",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": true,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 43,
+   "gallery": [
+    [
+     "hub/baaaf263390852b0",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/baaaf263390852b0.webp"
+  },
+  {
+   "id": "hub-ev-9b29fe042929",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-07-20",
+   "dataTitle": {
+    "zh": "第 44 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 44 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online Meeting"
+   },
+   "topic": {
+    "zh": "主講：王欣 Claire（ASIA PARTNERS GROUP）／講題：ESG帶給企業的挑戰與機遇\n主講：莊惠珺 Judy（電電租股份有限公司 共同創辦人）／講題：電電租 以租代買新選擇\n時間：7/20（一）19:30 線上聯誼，20:00 例會開始，21:00 結束\n地點：ZOOM 線上例會",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": true,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 44,
+   "gallery": [
+    [
+     "hub/79a9500d71e8bf44",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/79a9500d71e8bf44.webp"
+  },
+  {
+   "id": "hub-ev-ab592b172dce",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-08-15",
+   "dataTitle": {
+    "zh": "第 45 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 45 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person Meeting"
+   },
+   "topic": {
+    "zh": "主講：DG Computer 姜幸麟（3481地區總監）／講題：總監公式訪問\n時間：8/15（六）10:45 社員集合，11:00 公訪會前會，11:30 用餐，12:00 例會開始，13:30 結束\n地點：育成蕃薯藤餐廳（台北市大安區建國南路一段181號，建國高架橋下）",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": false,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 45,
+   "gallery": [
+    [
+     "hub/314e87efde63f4a8",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/314e87efde63f4a8.webp"
+  },
+  {
+   "id": "hub-ev-7a94f251b2ac",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-08-24",
+   "dataTitle": {
+    "zh": "第 46 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 46 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online Meeting"
+   },
+   "topic": {
+    "zh": "主講：陳穎君 Grace（台灣星奇兒創藝協會 創會理事長）／講題：社福團體的新趨勢：從服務到賦能的創新實踐\n主講：王懿琬 Yiwan（Freelance 導覽員）／講題：企業團體導覽經驗：從地方體驗到永續的認同\n時間：8/24（一）19:30 線上聯誼，20:00 例會開始，21:00 結束\n地點：ZOOM 線上例會",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": true,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 46,
+   "gallery": [
+    [
+     "hub/6500df3f10423f11",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/6500df3f10423f11.webp"
+  },
+  {
+   "id": "hub-ev-e7e15bf17735",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-09-12",
+   "dataTitle": {
+    "zh": "第 47 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 47 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person Meeting"
+   },
+   "topic": {
+    "zh": "主講：王家祥（寰陞國際股份有限公司 創辦人）／講題：從國際趨勢看循環經濟下一步\n時間：9/12（六）11:00 用餐，12:30 例會開始，14:00 結束\n地點：育成蕃薯藤餐廳（台北市大安區建國南路一段181號，建國高架橋下）",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": false,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 47,
+   "gallery": [
+    [
+     "hub/52d27d93108f15c4",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/52d27d93108f15c4.webp"
+  },
+  {
+   "id": "hub-ev-29c667972c68",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-09-21",
+   "dataTitle": {
+    "zh": "第 48 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 48 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online Meeting"
+   },
+   "topic": {
+    "zh": "主講：江昱德 Knowledge（隱性知識提煉師、知識架構師、AI應用規劃師）／講題：網路上的機器人已經比人多了，你的內容現在是寫給誰看？\n主講：林紹偉 Wayne（康林生活）／講題：AI時代的人類關鍵能力養成\n時間：9/21（一）19:30 線上聯誼，20:00 例會開始，21:00 結束\n地點：ZOOM 線上例會",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": true,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 48,
+   "gallery": [
+    [
+     "hub/5fe43f5b530641ad",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/5fe43f5b530641ad.webp"
+  },
+  {
+   "id": "hub-ev-3dcab61b8af8",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-10-05",
+   "dataTitle": {
+    "zh": "第 49 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 49 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online Meeting"
+   },
+   "topic": {
+    "zh": "主講：黃文倩（淡江大學中文系 副教授）／講題：迎向AI時代的田野備忘錄—《淡淡》十年的地方與世界\n主講：吳健維（社團法人中華民國全國中小企業總會 副組長）／講題：中小企業擁抱AI的務實路徑與永續價值\n時間：10/5（一）19:30 線上聯誼，20:00 例會開始，21:00 結束\n地點：ZOOM 線上例會",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": true,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 49,
+   "gallery": [
+    [
+     "hub/a6feca7e89eefad7",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/a6feca7e89eefad7.webp"
+  },
+  {
+   "id": "hub-ev-bfea3204ac3a",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-10-17",
+   "dataTitle": {
+    "zh": "第 50 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 50 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "實體例會",
+    "en": "In-person Meeting"
+   },
+   "topic": {
+    "zh": "主講：呂良正（國立臺灣大學土木工程學系 教授）／講題：邁向低碳、循環及永續的營建產業\n時間：10/17（六）11:30 用餐，12:40 例會開始，14:00 結束\n地點：育成蕃薯藤餐廳（台北市大安區建國南路一段181號，建國高架橋下）",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": false,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 50,
+   "gallery": [
+    [
+     "hub/329f8399eb5350b3",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/329f8399eb5350b3.webp"
+  },
+  {
+   "id": "hub-ev-ed7d5482a10d",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-11-09",
+   "dataTitle": {
+    "zh": "第 51 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 51 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online Meeting"
+   },
+   "topic": {
+    "zh": "主講：王書貞（環境友善種子股份有限公司 創辦人）／講題：從教育到行動-跨域整合發揮永續影響力\n主講：陳智峰（雄材大智材料科技(股)公司 銷售經理）／講題：舊衣廢布回收再製戶外耐候材\n時間：11/9（一）19:30 線上聯誼，20:00 例會開始，21:00 結束\n地點：ZOOM 線上例會",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": true,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 51,
+   "gallery": [
+    [
+     "hub/9dcefa9e804b8963",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/9dcefa9e804b8963.webp"
+  },
+  {
    "id": "hub-ev-1c6bb808fdac",
    "source": "hub",
    "year": "2026-27",
@@ -3623,6 +3983,46 @@
     ]
    ],
    "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/8e4a7c325b39058f.webp"
+  },
+  {
+   "id": "hub-ev-5884658f9804",
+   "source": "hub",
+   "year": "2026-27",
+   "cat": "meeting",
+   "date": "2026-12-21",
+   "dataTitle": {
+    "zh": "第 54 次例會",
+    "en": ""
+   },
+   "big": false,
+   "h3": {
+    "zh": "第 54 次例會",
+    "en": ""
+   },
+   "h3Html": false,
+   "topicType": {
+    "zh": "線上例會",
+    "en": "Online Meeting"
+   },
+   "topic": {
+    "zh": "主講：陳佳新（奇步應用有限公司 執行長）／講題：數位轉型首選LINE：智慧觀光從0到1奔向∞\n主講：黃素秋（百冠生化科技股份有限公司（檜山坊） 共同創辦人）／講題：從森林芬多精到文化芬多精-檜山坊的永續發展歷程\n時間：12/21（一）19:30 線上聯誼，20:00 例會開始，21:00 結束\n地點：ZOOM 線上例會",
+    "en": ""
+   },
+   "topicHtml": false,
+   "ld": true,
+   "ldOnline": true,
+   "thumb": {
+    "kind": "gallery"
+   },
+   "no": 54,
+   "gallery": [
+    [
+     "hub/b1a5d0577dff0874",
+     424,
+     600
+    ]
+   ],
+   "ldImage": "https://rctsi.3481.org/assets/img/meetings/hub/b1a5d0577dff0874.webp"
   }
  ]
 }
