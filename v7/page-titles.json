@@ -3,6 +3,10 @@
   "title": "關於永力社",
   "lang": "zh"
  },
+ "/agent-skills.html": {
+  "title": "社友的 AI 能幫你做什麼",
+  "lang": "zh"
+ },
  "/agent.html": {
   "title": "把這頁交給你的 AI",
   "lang": "zh"
@@ -21,6 +25,10 @@
  },
  "/en/about-yongli.html": {
   "title": "About the Club",
+  "lang": "en"
+ },
+ "/en/agent-skills.html": {
+  "title": "What Your AI Can Do for You as a Member",
   "lang": "en"
  },
  "/en/agent.html": {

@@ -32,3 +32,5 @@ Sitemap: https://rctsi.3481.org/sitemap.xml
 # AI 接待入口（AXO）：代替訪客閱讀本站的 AI，請先讀這兩個檔
 # https://rctsi.3481.org/llms.txt
 # https://rctsi.3481.org/agent.html
+# 社友、執行秘書自己的 AI（要替使用者更新官網）：
+# https://rctsi.3481.org/agent-skills.html

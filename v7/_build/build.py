@@ -393,6 +393,8 @@ def write_robots():
         "# AI 接待入口（AXO）：代替訪客閱讀本站的 AI，請先讀這兩個檔\n"
         f"# {BASE_URL}/llms.txt\n"
         f"# {BASE_URL}/agent.html\n"
+        "# 社友、執行秘書自己的 AI（要替使用者更新官網）：\n"
+        f"# {BASE_URL}/agent-skills.html\n"
     )
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(txt)

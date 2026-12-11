@@ -8,6 +8,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rctsi.3481.org/about-yongli"/>
   </url>
   <url>
+    <loc>https://rctsi.3481.org/agent-skills</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rctsi.3481.org/agent-skills"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rctsi.3481.org/en/agent-skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rctsi.3481.org/agent-skills"/>
+  </url>
+  <url>
     <loc>https://rctsi.3481.org/agent</loc>
     <lastmod>2026-08-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rctsi.3481.org/agent"/>
@@ -41,6 +48,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rctsi.3481.org/about-yongli"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rctsi.3481.org/en/about-yongli"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rctsi.3481.org/about-yongli"/>
+  </url>
+  <url>
+    <loc>https://rctsi.3481.org/en/agent-skills</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rctsi.3481.org/agent-skills"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rctsi.3481.org/en/agent-skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rctsi.3481.org/agent-skills"/>
   </url>
   <url>
     <loc>https://rctsi.3481.org/en/agent</loc>
