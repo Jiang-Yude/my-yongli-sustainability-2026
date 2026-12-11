@@ -22,6 +22,7 @@
   topic     主題、講者
   ld        要不要進 JSON-LD；ldName、ldDesc、ldImage 可覆寫
   source    "site"（官網原有）或 "hub"（後台上架）
+  reg       （後台卡才有）活動看板的活動頁網址，卡片下方顯示「報名出席」按鈕
 """
 import datetime
 import html as _html
@@ -144,6 +145,13 @@ def render_card(card, lang):
         tt = f'<span class="mt-type">{esct(ttype)}</span>' if ttype else ""
         body = topic if card.get("topicHtml") else esct(topic)
         out.append(f'<p class="mt-topic">{tt}{body}</p>')
+    # 後台上架的活動卡有自己的活動頁（報名、接龍），2026-12-11 江江要官網也能直接按
+    reg = card.get("reg")
+    if reg:
+        if not str(reg).startswith("https://rotary-hub-v7n2x8.pages.dev/e/ev-"):
+            raise SystemExit(f"報名連結不對：{card.get('id')}")
+        label = "＋1 報名出席・看接龍" if lang == "zh" else "Event page & RSVP"
+        out.append(f'<a class="mt-reg" href="{esc(reg)}" target="_blank" rel="noopener">{label}</a>')
     out.append("</div></article>")
     return "".join(out)
 

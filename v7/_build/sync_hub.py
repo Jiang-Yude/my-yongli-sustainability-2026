@@ -196,6 +196,8 @@ def main():
             "topicType": bi(ttype, 20) if ttype else None, "topic": topic if topic["zh"] else None, "topicHtml": False,
             "ld": True, "ldOnline": bool(ttype and "線上" in str(ttype.get("zh", ""))),
             "thumb": {"kind": "gallery"} if gallery else {},
+            # 活動頁（報名、接龍）：看板每張上官網的活動卡都有，網址固定是 /e/<id>
+            "reg": f"{HUB}/e/{it['id']}",
         }
         if isinstance(it.get("no"), int):
             card["no"] = it["no"]
