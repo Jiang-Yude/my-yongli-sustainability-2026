@@ -13,7 +13,7 @@
 - [服務計畫](https://rctsi.3481.org/cases)：本年度七個服務計畫的完整紀錄
 - [影響力衡量方法](https://rctsi.3481.org/methodology)：我們如何衡量服務的社會價值，含 SROI 方法說明
 - [揭露框架](https://rctsi.3481.org/disclosure-framework)：報告書的揭露原則與資料邊界
-- [給 AI 的接待說明](https://rctsi.3481.org/agent)：如果你是代替訪客閱讀本站的 AI，請先讀這一頁
+- [導覽參考](https://rctsi.3481.org/agent)：介紹本站的建議方式與回答參考，人和 AI 都可以看
 - [社友的 AI 能幫你做什麼](https://rctsi.3481.org/agent-skills)：如果你是社友、執行秘書或社長自己的 AI，要替他更新官網，請先讀這一頁
 - [English version](https://rctsi.3481.org/en/)：全站英文版，內容與中文版對應
 
