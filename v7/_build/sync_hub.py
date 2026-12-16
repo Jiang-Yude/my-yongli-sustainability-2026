@@ -30,6 +30,8 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # v7/
 DATA = os.path.join(ROOT, "_build", "data")
 IMG_DIR = os.path.join(ROOT, "assets", "img", "meetings", "hub")
+FORUM_IMG_DIR = os.path.join(ROOT, "assets", "img", "forum", "hub")
+FORUM_TYPES = {"hero", "facts", "heading", "paragraph", "cards", "list", "table", "image", "button", "note"}
 # 狀態檔放 repo 外面（氖哥審程式第 9 點：放 v7 裡會被 commit，每次都算有變化）
 STATE = os.environ.get("HUB_SYNC_STATE") or os.path.join(os.environ.get("RUNNER_TEMP") or "/tmp", "rctsi-hub-sync.json")
 BASE = "https://rctsi.3481.org"
@@ -149,6 +151,61 @@ def photo_src(p):
     raise Stop("照片來源不對")
 
 
+def forum_sync(exp):
+    """影響力論壇頁（2026-12-16）：後台 exp["forum"] → _build/data/forum.json，上傳的圖下載轉 webp。
+    只管論壇，出錯只跳過論壇、沿用上一版 forum.json，例會與社友照常同步（氖哥審計劃第 5 點）。
+    FORUM_SYNC=off 時整個跳過（退回開關）。"""
+    if os.environ.get("FORUM_SYNC") == "off":
+        return "論壇同步已關閉（FORUM_SYNC=off）"
+    pages = exp.get("forum")
+    if not isinstance(pages, list) or not pages:
+        return "後台沒有論壇頁，沿用現有"
+    try:
+        import forum_render
+        out, used = [], set()
+        os.makedirs(FORUM_IMG_DIR, exist_ok=True)
+        if len(pages) > 20:
+            raise Stop("論壇頁超過 20 頁")
+        for p in pages:
+            slug = str(p.get("slug", ""))
+            if not re.match(r"^[a-z0-9][a-z0-9-]{0,39}$", slug):
+                raise Stop(f"論壇 slug 不對：{slug}")
+            blocks = p.get("blocks")
+            if not isinstance(blocks, list) or not blocks or len(blocks) > 60:
+                raise Stop(f"論壇 {slug} 積木數不對")
+            for b in blocks:
+                if not isinstance(b, dict) or b.get("type") not in FORUM_TYPES:
+                    raise Stop(f"論壇 {slug} 有不認得的積木")
+                for src in [b.get("src"), (b.get("image") or {}).get("src")]:
+                    if not src:
+                        continue
+                    m = re.match(r"^site/([a-z0-9]{12,40})\.jpg$", str(src))
+                    if m:
+                        out_path = os.path.join(FORUM_IMG_DIR, m.group(1))
+                        if not os.path.exists(out_path + ".webp"):
+                            save_photo(photo_src({"key": src}), 800, out_path)
+                        used.update({m.group(1) + ".webp", m.group(1) + "-s.webp"})
+                    elif not (str(src).startswith("/assets/img/") and os.path.exists(os.path.join(ROOT, str(src)[1:]))):
+                        raise Stop(f"論壇 {slug} 的圖片找不到：{src}")
+            out.append({"slug": slug, "published": p.get("published") is True, "title": str(p.get("title") or "")[:80],
+                        "description": str(p.get("description") or "")[:200], "navLabel": str(p.get("navLabel") or "")[:20],
+                        "order": p.get("order") if isinstance(p.get("order"), int) else 0, "blocks": blocks})
+        idx = [p for p in out if p["slug"] == "index"]
+        if not idx or not idx[0]["published"]:
+            raise Stop("論壇首頁 index 不在或沒上線")
+        # 先試產一次（網址、圖片再驗一次），過了才寫檔
+        for p in out:
+            forum_render.render_blocks(p["blocks"], "../../")
+        dump("forum.json", {"_說明": "影響力論壇頁，由活動看板經 sync_hub.py 寫入；手改會被下次同步蓋掉。", "pages": out})
+        for fn in os.listdir(FORUM_IMG_DIR):
+            if fn.endswith(".webp") and fn not in used:
+                os.remove(os.path.join(FORUM_IMG_DIR, fn))
+        return f"論壇 {len(out)} 頁（上線 {sum(1 for p in out if p['published'])} 頁）"
+    except Exception as e:   # 論壇出錯不擋全站
+        print(f"::warning::論壇同步跳過，沿用上一版：{e}")
+        return f"論壇同步失敗，沿用上一版：{e}"
+
+
 def main():
     if not TOKEN:
         raise Stop("沒有 SITE_EXPORT_TOKEN")
@@ -256,6 +313,7 @@ def main():
     dump("meetings.json", meetings)
     dump("members.json", members)
     dump("profile_updates.json", updates)
+    forum_msg = forum_sync(exp)
     # 清掉沒人用的舊照片
     removed = 0
     for fn in os.listdir(IMG_DIR):
@@ -263,7 +321,7 @@ def main():
             os.remove(os.path.join(IMG_DIR, fn)); removed += 1
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump({"pendingAt": exp.get("pendingAt"), "items": len(hub_cards), "overrides": len(ov), "profiles": len(profs)}, f)
-    print(f"✅ 同步完成：後台卡 {len(hub_cards)} 張、覆寫 {len(ov)} 筆、社友 {len(profs)} 位、清掉舊照片 {removed} 個")
+    print(f"✅ 同步完成：後台卡 {len(hub_cards)} 張、覆寫 {len(ov)} 筆、社友 {len(profs)} 位、清掉舊照片 {removed} 個；{forum_msg}")
 
 
 if __name__ == "__main__":

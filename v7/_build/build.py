@@ -22,6 +22,7 @@ import os, re, html, json
 import members_render
 import meetings_render
 import profiles_render
+import forum_render
 
 # ====== 設定 ======
 BASE_URL = "https://rctsi.3481.org"   # ⚠️ V7 若換網址，改這裡再 rebuild
@@ -404,6 +405,10 @@ PROFILE_UPDATES = profiles_render.load_data()
 
 
 def main():
+    # 影響力論壇（資料驅動：_build/data/forum.json，由活動看板經 sync_hub.py 寫入）：先產頁，下面再統一套頁首頁尾與 SEO
+    n_forum = forum_render.generate(os.environ.get("FORUM_PREVIEW") == "1")
+    if n_forum:
+        print(f"   論壇頁 {n_forum} 頁（forum_render）")
     pages = sorted(iter_pages())
     stats = {"zh": 0, "en": 0}; pages_meta = []; samples = []
     page_titles = {}   # 給 /stats.html 用：路徑 → 頁面標題
