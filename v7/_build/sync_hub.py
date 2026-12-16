@@ -192,9 +192,10 @@ def forum_sync(exp):
                 continue
             pages = [p for p in (z.get("pages") or []) if isinstance(p, dict) and p.get("published") is True][:20]
             clean.append((str(z["id"]), str(z.get("label") or z["id"]), pages))
-        live = {(zid, str(p.get("slug", ""))) for zid, _, pages in clean for p in pages}
         plain = lambda v, n: re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(v or ""))[:n].strip()
         out_z, used, skipped = [], set(), []
+        # 第一階段：積木、圖片（不看站內連結）
+        stage = []
         for zid, label, pages in clean:
             old = {p["slug"]: p for p in (old_z.get(zid) or {}).get("pages", [])}
             out = []
@@ -219,16 +220,6 @@ def forum_sync(exp):
                                     save_photo(f"{HUB}/api/site/photo?k={urllib.parse.quote(str(src))}", 800, out_path)
                             elif not (str(src).startswith("/assets/img/") and ".." not in str(src) and os.path.exists(os.path.join(ROOT, str(src)[1:]))):
                                 raise Stop(f"圖片找不到：{src}")
-                        # 站內連結要連到存在的頁（或這次上線的專區頁），不然 check.py 會擋住全站發布
-                        urls = [l.get("url") for l in (b.get("links") or []) if isinstance(l, dict)] + ([b.get("url")] if b.get("type") == "button" else [])
-                        for u in urls:
-                            u = str(u or "")
-                            if u.startswith("/") and not u.startswith("//"):
-                                path, _ = forum_render.local_target(u)
-                                fm = re.match(r"^([a-z][a-z0-9-]{1,29})/(?:([a-z0-9-]+)/)?index\.html$", path)
-                                ok_zone = fm and (fm.group(1), fm.group(2) or "index") in live
-                                if not ok_zone and not os.path.exists(os.path.join(ROOT, path)):
-                                    raise Stop(f"站內連結找不到頁：{u}")
                     forum_render.render_blocks(blocks, "../../")   # 試產一次：網址、圖片再驗
                     out.append({"slug": slug, "published": True, "title": plain(p.get("title"), 80),
                                 "description": plain(p.get("description"), 200), "navLabel": plain(p.get("navLabel"), 20),
@@ -238,6 +229,56 @@ def forum_sync(exp):
                     prev = old.get(str(p.get("slug", "")))
                     if prev:
                         out.append(prev)
+            # forum 是主選單入口：這次沒有可用的首頁就整區沿用上一版（氖哥審程式第 5 點）
+            if zid == "forum" and not any(p["slug"] == "index" for p in out) and old_z.get("forum"):
+                skipped.append("forum：首頁不在或有錯，整區沿用上一版")
+                out = list(old_z["forum"].get("pages", []))
+            stage.append((zid, label, out, old))
+
+        # 第二階段：站內連結只能連到「真的會產出」的頁或官網既有檔案；拿掉一頁可能讓別頁變斷鏈，所以重複到穩定
+        def link_ok(u, live):
+            u = str(u or "")
+            if not u.startswith("/") or u.startswith("//"):
+                return True
+            path, _ = forum_render.local_target(u)
+            fm = re.match(r"^([a-z][a-z0-9-]{1,29})/(?:([a-z0-9-]+)/)?index\.html$", path)
+            if fm and (fm.group(1), fm.group(2) or "index") in live:
+                return True
+            if fm and fm.group(1) in {z for z, _, _, _ in stage}:
+                # 連到專區裡這次不會產出的頁：只有論壇首頁例外（它不會被刪）
+                return path == "forum/index.html" and os.path.exists(os.path.join(ROOT, path))
+            return os.path.exists(os.path.join(ROOT, path))
+
+        def page_links(p):
+            for b in p.get("blocks") or []:
+                for l in (b.get("links") or []) if isinstance(b, dict) else []:
+                    if isinstance(l, dict):
+                        yield l.get("url")
+                if isinstance(b, dict) and b.get("type") == "button":
+                    yield b.get("url")
+
+        for _ in range(5):
+            live = set()
+            for zid, _, out, _ in stage:
+                if any(p["slug"] == "index" for p in out) and forum_render.zone_dir_ok(zid):
+                    live.update((zid, p["slug"]) for p in out)
+            changed = False
+            for i, (zid, label, out, old) in enumerate(stage):
+                keep = []
+                for p in out:
+                    bad = next((u for u in page_links(p) if not link_ok(u, live)), None)
+                    if bad is None:
+                        keep.append(p)
+                        continue
+                    changed = True
+                    skipped.append(f"{zid}/{p['slug']}：站內連結找不到頁 {bad}")
+                    prev = old.get(p["slug"])
+                    if prev is not None and prev is not p and all(link_ok(u, live) for u in page_links(prev)):
+                        keep.append(prev)
+                stage[i] = (zid, label, keep, old)
+            if not changed:
+                break
+        for zid, label, out, _ in stage:
             for p in out:
                 used.update(_page_imgs(p.get("blocks")))
             out_z.append({"id": zid, "label": plain(label, 40) or zid, "pages": out})

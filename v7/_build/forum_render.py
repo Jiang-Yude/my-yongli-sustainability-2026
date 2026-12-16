@@ -220,6 +220,11 @@ def generate(preview=False):
             base = shell.replace('href="../assets/css/common.css', f'href="{rel}assets/css/common.css')
             doc = re.sub(r"\{\{(TITLE|DESC|MAIN|CSS)\}\}", lambda m: vals[m.group(1)], base)
             path = page_path(zid, slug)
+            if os.path.exists(path) and not (zid == "forum" and slug == "index"):
+                with open(path, encoding="utf-8") as f:
+                    if "<!--FORUM:GENERATED" not in f.read():
+                        print(f"::warning::{zid}/{slug} 是官網手寫的頁，不覆寫")
+                        continue
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(doc)
@@ -233,7 +238,8 @@ def generate(preview=False):
         for dirpath, _, files in os.walk(d, topdown=False):
             for fn in files:
                 fp = os.path.abspath(os.path.join(dirpath, fn))
-                if fn == "index.html" and fp not in keep:
+                # 論壇首頁是主選單入口：就算這次沒資料也不刪（氖哥審程式第 5 點），保留最後一版
+                if fn == "index.html" and fp not in keep and fp != os.path.abspath(os.path.join(ROOT, "forum", "index.html")):
                     with open(fp, encoding="utf-8") as f:
                         if "<!--FORUM:GENERATED" in f.read():
                             os.remove(fp)
