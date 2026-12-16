@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://rctsi.3481.org/en/meetings/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rctsi.3481.org/meetings/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rctsi.3481.org/en/meetings/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rctsi.3481.org/meetings/"/>
@@ -288,6 +288,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rctsi.3481.org/services/07-zero-waste-mazu"/>
   </url>
   <url>
+    <loc>https://rctsi.3481.org/forum/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://rctsi.3481.org/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rctsi.3481.org/"/>
@@ -300,7 +304,7 @@
   </url>
   <url>
     <loc>https://rctsi.3481.org/meetings/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rctsi.3481.org/meetings/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rctsi.3481.org/en/meetings/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rctsi.3481.org/meetings/"/>
