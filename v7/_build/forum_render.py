@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-影響力論壇頁產生器（2026-12-16）。
+活動專區頁產生器（2026-12-16；晚上改成通用：影響力論壇＝forum，之後的大活動照代號產到 /<代號>/）。
 
 江江：論壇籌備主席（現任 Vincent）擁有官網 /forum/ 與分頁的完整編輯權，
 由他的 AI 在活動看板 /api/forum/pages 直接改，官網每 10 分鐘經 sync_hub.py 拉回
@@ -143,67 +143,106 @@ def render_blocks(blocks, rel):
     return "\n".join(out)
 
 
-def page_path(slug):
-    return os.path.join(OUT, "index.html") if slug == "index" else os.path.join(OUT, slug, "index.html")
+ZONES = os.path.join(ROOT, "_build", "data", "zones.json")
+ZONE_RE = re.compile(r"^[a-z][a-z0-9-]{1,29}$")
+SKIP_DIRS = {"_build", "assets", "en", "api", "profiles", "meetings", "services", ".git"}
+
+
+def page_path(zid, slug):
+    return os.path.join(ROOT, zid, "index.html") if slug == "index" else os.path.join(ROOT, zid, slug, "index.html")
+
+
+def zone_dir_ok(zid):
+    """專區代號不能蓋掉官網手寫的頁：資料夾不存在、或首頁是這支產的、或是 forum（原本手寫頁就是要換掉）。"""
+    if not ZONE_RE.match(zid) or zid in SKIP_DIRS:
+        return False
+    idx = os.path.join(ROOT, zid, "index.html")
+    if zid == "forum" or not os.path.exists(os.path.join(ROOT, zid)):
+        return True
+    if not os.path.exists(idx):
+        return False
+    with open(idx, encoding="utf-8") as f:
+        return "<!--FORUM:GENERATED" in f.read()
 
 
 def load():
-    if not os.path.exists(DATA):
+    """回傳 [{id, label, pages}]；新格式 zones.json，沒有就讀舊的 forum.json（只有論壇）。都沒有回 None。"""
+    if os.path.exists(ZONES):
+        with open(ZONES, encoding="utf-8") as f:
+            d = json.load(f)
+        zs = d.get("zones", [])
+    elif os.path.exists(DATA):
+        with open(DATA, encoding="utf-8") as f:
+            zs = [{"id": "forum", "label": "2027 扶輪影響力論壇", "pages": json.load(f).get("pages", [])}]
+    else:
         return None
-    with open(DATA, encoding="utf-8") as f:
-        d = json.load(f)
-    pages = [p for p in d.get("pages", []) if SLUG_RE.match(str(p.get("slug", "")))]
-    return pages or None
+    out = []
+    for z in zs:
+        zid = str(z.get("id", ""))
+        if not ZONE_RE.match(zid):
+            continue
+        pages = [p for p in z.get("pages", []) if SLUG_RE.match(str(p.get("slug", "")))]
+        out.append({"id": zid, "label": str(z.get("label") or zid), "pages": pages})
+    return out
 
 
 def generate(preview=False):
-    """產生論壇頁。preview=True 連草稿一起產（給預覽站）。回傳產了幾頁。"""
-    pages = load()
-    if not pages:
+    """產生所有活動專區的頁。回傳產了幾頁。沒有資料時什麼都不動（手寫的 forum/index.html 保留）。"""
+    zones = load()
+    if zones is None:
         return 0
-    live = [p for p in pages if p.get("published") or preview]
-    live.sort(key=lambda p: (0 if p["slug"] == "index" else 1, p.get("order", 0), p["slug"]))
-    if not any(p["slug"] == "index" for p in live):
-        return 0   # 沒有首頁就不動，保留現有 forum/index.html
     with open(SHELL, encoding="utf-8") as f:
         shell = f.read()
-    keep = set()
-    for p in live:
-        slug = p["slug"]
-        rel = "../" if slug == "index" else "../../"
-        nav = ""
-        if len(live) > 1:
-            nav = '<nav class="fnav" aria-label="論壇分頁"><div class="wrap">' + "".join(
-                f'<a href="{rel}forum/{"" if q["slug"] == "index" else q["slug"] + "/"}index.html"{CUR if q is p else ""}>{e(q.get("navLabel") or q.get("title"))}</a>'
-                for q in live) + "</div></nav>"
-        main = f'<main class="fm" id="top-fm">\n{MARK}\n{nav}\n{render_blocks(p.get("blocks", []), rel)}\n</main>'
-        title = re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(p.get("title") or "")).strip() or "2027 扶輪影響力論壇"
-        if slug != "index" and "影響力論壇" not in title:
-            title += "｜2027 扶輪影響力論壇"
-        # 一次替換：使用者文字填進去之後不會再被當成佔位符（氖哥審程式第 1 點）
-        vals = {"TITLE": e(title + " — 台北永續影響力扶輪社"), "DESC": e(re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(p.get("description") or "")).strip() or title), "MAIN": main, "CSS": CSS}
-        base = shell.replace('href="../assets/css/common.css', f'href="{rel}assets/css/common.css')
-        doc = re.sub(r"\{\{(TITLE|DESC|MAIN|CSS)\}\}", lambda m: vals[m.group(1)], base)
-        path = page_path(slug)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        # build.py 之後會再改寫 head 與頁首頁尾；內容沒變就不重寫，dateModified 才不會亂跳
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(doc)
-        keep.add(os.path.abspath(path))
-    # 清掉下架或刪掉的舊產出頁（只刪有 GENERATED 標記的）
-    for dirpath, _, files in os.walk(OUT):
-        for fn in files:
-            fp = os.path.abspath(os.path.join(dirpath, fn))
-            if fn == "index.html" and fp not in keep:
-                with open(fp, encoding="utf-8") as f:
-                    if "<!--FORUM:GENERATED" in f.read():
-                        os.remove(fp)
-                        try:
-                            os.rmdir(dirpath)
-                        except OSError:
-                            pass
-    return len(live)
+    keep, n = set(), 0
+    for z in zones:
+        zid, label = z["id"], re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", z["label"]).strip() or z["id"]
+        live = [p for p in z["pages"] if p.get("published") or preview]
+        live.sort(key=lambda p: (0 if p["slug"] == "index" else 1, p.get("order", 0), p["slug"]))
+        if not any(p["slug"] == "index" for p in live):
+            continue   # 首頁沒上線：這區不出現（forum 保留手寫頁）
+        if not zone_dir_ok(zid):
+            print(f"::warning::專區 {zid} 的網址撞到官網既有的頁，跳過")
+            continue
+        for p in live:
+            slug = p["slug"]
+            rel = "../" if slug == "index" else "../../"
+            nav = ""
+            if len(live) > 1:
+                nav = f'<nav class="fnav" aria-label="{e(label)} 分頁"><div class="wrap">' + "".join(
+                    f'<a href="{rel}{zid}/{"" if q["slug"] == "index" else q["slug"] + "/"}index.html"{CUR if q is p else ""}>{e(q.get("navLabel") or q.get("title"))}</a>'
+                    for q in live) + "</div></nav>"
+            main = f'<main class="fm" id="top-fm">\n{MARK}\n{nav}\n{render_blocks(p.get("blocks", []), rel)}\n</main>'
+            title = re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(p.get("title") or "")).strip() or label
+            if slug != "index" and label not in title:
+                title += "｜" + label
+            # 一次替換：使用者文字填進去之後不會再被當成佔位符（氖哥審程式第 1 點）
+            vals = {"TITLE": e(title + " — 台北永續影響力扶輪社"), "DESC": e(re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(p.get("description") or "")).strip() or title), "MAIN": main, "CSS": CSS}
+            base = shell.replace('href="../assets/css/common.css', f'href="{rel}assets/css/common.css')
+            doc = re.sub(r"\{\{(TITLE|DESC|MAIN|CSS)\}\}", lambda m: vals[m.group(1)], base)
+            path = page_path(zid, slug)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(doc)
+            keep.add(os.path.abspath(path))
+            n += 1
+    # 清掉下架、刪掉、或整區撤掉的舊產出頁（只刪有 GENERATED 標記的，手寫頁不動）
+    for top in os.listdir(ROOT):
+        d = os.path.join(ROOT, top)
+        if top in SKIP_DIRS or not os.path.isdir(d):
+            continue
+        for dirpath, _, files in os.walk(d, topdown=False):
+            for fn in files:
+                fp = os.path.abspath(os.path.join(dirpath, fn))
+                if fn == "index.html" and fp not in keep:
+                    with open(fp, encoding="utf-8") as f:
+                        if "<!--FORUM:GENERATED" in f.read():
+                            os.remove(fp)
+            try:
+                os.rmdir(dirpath)
+            except OSError:
+                pass
+    return n
 
 
 if __name__ == "__main__":
-    print(f"論壇頁：{generate(os.environ.get('FORUM_PREVIEW') == '1')} 頁")
+    print(f"活動專區頁：{generate(os.environ.get('FORUM_PREVIEW') == '1')} 頁")

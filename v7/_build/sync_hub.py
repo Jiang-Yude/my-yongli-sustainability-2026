@@ -151,91 +151,108 @@ def photo_src(p):
     raise Stop("照片來源不對")
 
 
+def _page_imgs(blocks):
+    out = set()
+    for b in blocks or []:
+        if not isinstance(b, dict):
+            continue
+        for src in [b.get("src"), (b.get("image") or {}).get("src") if isinstance(b.get("image"), dict) else None]:
+            m = re.match(r"^forum/([a-z0-9]{12,40})\.jpg$", str(src or ""))
+            if m:
+                out.update({m.group(1) + ".webp", m.group(1) + "-s.webp"})
+    return out
+
+
 def forum_sync(exp):
-    """影響力論壇頁（2026-12-16）：後台 exp["forum"] → _build/data/forum.json，上傳的圖下載轉 webp。
-    只管論壇，出錯只跳過論壇、沿用上一版 forum.json，例會與社友照常同步（氖哥審計劃第 5 點）。
-    FORUM_SYNC=off 時整個跳過（退回開關）。"""
+    """活動專區頁（2026-12-16；晚上通用化，影響力論壇＝forum）：後台 exp["zones"] → _build/data/zones.json，
+    上傳的圖下載轉 webp。只處理上線的頁。某一頁有錯只沿用那頁上一版，某一區有錯只沿用那區上一版，
+    整段出錯沿用整份上一版；例會與社友照常同步（氖哥審計劃第 5 點、審程式第 3 點）。FORUM_SYNC=off 整個跳過。"""
     if os.environ.get("FORUM_SYNC") == "off":
-        return "論壇同步已關閉（FORUM_SYNC=off）"
-    pages = exp.get("forum")
-    if not isinstance(pages, list) or not pages:
-        return "後台沒有論壇頁，沿用現有"
+        return "活動專區同步已關閉（FORUM_SYNC=off）"
+    zones = exp.get("zones")
+    if not isinstance(zones, list):   # 舊版後台只有 forum 欄位
+        f = exp.get("forum")
+        zones = [{"id": "forum", "label": "2027 扶輪影響力論壇", "pages": f}] if isinstance(f, list) else []
+    if not zones:
+        return "後台沒有活動專區，沿用現有"
     try:
         import forum_render
-        out, used, skipped = [], set(), []
         os.makedirs(FORUM_IMG_DIR, exist_ok=True)
-        # 只處理上線的頁：草稿不進官網（這版沒有預覽站），也不會因為草稿有錯擋住上線頁（氖哥審程式第 3 點）
-        pages = [p for p in pages if isinstance(p, dict) and p.get("published") is True][:20]
         try:
-            old = {p["slug"]: p for p in load("forum.json").get("pages", [])}
+            old_z = {z["id"]: z for z in load("zones.json").get("zones", [])}
         except Exception:
-            old = {}
-        live_slugs = {str(p.get("slug", "")) for p in pages}
-        for p in pages:
-          try:
-            slug = str(p.get("slug", ""))
-            if not re.match(r"^[a-z0-9][a-z0-9-]{0,39}$", slug):
-                raise Stop(f"論壇 slug 不對：{slug}")
-            blocks = p.get("blocks")
-            if not isinstance(blocks, list) or not blocks or len(blocks) > 60:
-                raise Stop("積木數不對")
-            page_imgs = set()
-            for b in blocks:
-                if not isinstance(b, dict) or b.get("type") not in FORUM_TYPES:
-                    raise Stop("有不認得的積木")
-                for src in [b.get("src"), (b.get("image") or {}).get("src") if isinstance(b.get("image"), dict) else None]:
-                    if not src:
-                        continue
-                    m = re.match(r"^forum/([a-z0-9]{12,40})\.jpg$", str(src))
-                    if m:
-                        out_path = os.path.join(FORUM_IMG_DIR, m.group(1))
-                        if not os.path.exists(out_path + ".webp"):
-                            save_photo(f"{HUB}/api/site/photo?k={urllib.parse.quote(str(src))}", 800, out_path)
-                        page_imgs.update({m.group(1) + ".webp", m.group(1) + "-s.webp"})
-                    elif not (str(src).startswith("/assets/img/") and ".." not in str(src) and os.path.exists(os.path.join(ROOT, str(src)[1:]))):
-                        raise Stop(f"圖片找不到：{src}")
-                # 站內連結要連到存在的頁（或這次上線的論壇頁），不然 check.py 會擋住全站發布
-                urls = [l.get("url") for l in (b.get("links") or []) if isinstance(l, dict)] + ([b.get("url")] if b.get("type") == "button" else [])
-                for u in urls:
-                    u = str(u or "")
-                    if u.startswith("/") and not u.startswith("//"):
-                        path, _ = forum_render.local_target(u)
-                        fm = re.match(r"^forum/(?:([a-z0-9-]+)/)?index\.html$", path)
-                        ok_forum = fm and ((fm.group(1) or "index") in live_slugs)
-                        if not ok_forum and not os.path.exists(os.path.join(ROOT, path)):
-                            raise Stop(f"站內連結找不到頁：{u}")
-            forum_render.render_blocks(blocks, "../../")   # 試產一次：網址、圖片再驗
-            used.update(page_imgs)
-            # 標題、說明會被 build.py 放進 <title>、meta 與 JSON-LD：先去掉會破壞結構的符號
-            plain = lambda v, n: re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(v or ""))[:n].strip()
-            out.append({"slug": slug, "published": True, "title": plain(p.get("title"), 80),
-                        "description": plain(p.get("description"), 200), "navLabel": plain(p.get("navLabel"), 20),
-                        "order": p.get("order") if isinstance(p.get("order"), int) else 0, "blocks": blocks})
-          except Exception as ex:
-            # 這一頁有錯：沿用它上一版（有的話），其他頁照常更新
-            skipped.append(f"{p.get('slug')}：{ex}")
-            prev = old.get(str(p.get("slug", "")))
-            if prev:
-                out.append(prev)
-                for b in prev.get("blocks", []):
-                    for src in [b.get("src"), (b.get("image") or {}).get("src") if isinstance(b.get("image"), dict) else None]:
-                        m = re.match(r"^forum/([a-z0-9]{12,40})\.jpg$", str(src or ""))
-                        if m:
-                            used.update({m.group(1) + ".webp", m.group(1) + "-s.webp"})
-        if not any(p["slug"] == "index" for p in out):
-            raise Stop("論壇首頁 index 不在或沒上線")
-        dump("forum.json", {"_說明": "影響力論壇頁（只有上線的頁），由活動看板經 sync_hub.py 寫入；手改會被下次同步蓋掉。", "pages": out})
+            try:
+                old_z = {"forum": {"id": "forum", "pages": load("forum.json").get("pages", [])}}
+            except Exception:
+                old_z = {}
+        # 先收齊每一區這次上線的頁，站內連結可以互連
+        clean = []
+        for z in zones[:30]:
+            if not isinstance(z, dict) or not re.match(r"^[a-z][a-z0-9-]{1,29}$", str(z.get("id", ""))):
+                continue
+            pages = [p for p in (z.get("pages") or []) if isinstance(p, dict) and p.get("published") is True][:20]
+            clean.append((str(z["id"]), str(z.get("label") or z["id"]), pages))
+        live = {(zid, str(p.get("slug", ""))) for zid, _, pages in clean for p in pages}
+        plain = lambda v, n: re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(v or ""))[:n].strip()
+        out_z, used, skipped = [], set(), []
+        for zid, label, pages in clean:
+            old = {p["slug"]: p for p in (old_z.get(zid) or {}).get("pages", [])}
+            out = []
+            for p in pages:
+                try:
+                    slug = str(p.get("slug", ""))
+                    if not re.match(r"^[a-z0-9][a-z0-9-]{0,39}$", slug):
+                        raise Stop(f"slug 不對：{slug}")
+                    blocks = p.get("blocks")
+                    if not isinstance(blocks, list) or not blocks or len(blocks) > 60:
+                        raise Stop("積木數不對")
+                    for b in blocks:
+                        if not isinstance(b, dict) or b.get("type") not in FORUM_TYPES:
+                            raise Stop("有不認得的積木")
+                        for src in [b.get("src"), (b.get("image") or {}).get("src") if isinstance(b.get("image"), dict) else None]:
+                            if not src:
+                                continue
+                            m = re.match(r"^forum/([a-z0-9]{12,40})\.jpg$", str(src))
+                            if m:
+                                out_path = os.path.join(FORUM_IMG_DIR, m.group(1))
+                                if not os.path.exists(out_path + ".webp"):
+                                    save_photo(f"{HUB}/api/site/photo?k={urllib.parse.quote(str(src))}", 800, out_path)
+                            elif not (str(src).startswith("/assets/img/") and ".." not in str(src) and os.path.exists(os.path.join(ROOT, str(src)[1:]))):
+                                raise Stop(f"圖片找不到：{src}")
+                        # 站內連結要連到存在的頁（或這次上線的專區頁），不然 check.py 會擋住全站發布
+                        urls = [l.get("url") for l in (b.get("links") or []) if isinstance(l, dict)] + ([b.get("url")] if b.get("type") == "button" else [])
+                        for u in urls:
+                            u = str(u or "")
+                            if u.startswith("/") and not u.startswith("//"):
+                                path, _ = forum_render.local_target(u)
+                                fm = re.match(r"^([a-z][a-z0-9-]{1,29})/(?:([a-z0-9-]+)/)?index\.html$", path)
+                                ok_zone = fm and (fm.group(1), fm.group(2) or "index") in live
+                                if not ok_zone and not os.path.exists(os.path.join(ROOT, path)):
+                                    raise Stop(f"站內連結找不到頁：{u}")
+                    forum_render.render_blocks(blocks, "../../")   # 試產一次：網址、圖片再驗
+                    out.append({"slug": slug, "published": True, "title": plain(p.get("title"), 80),
+                                "description": plain(p.get("description"), 200), "navLabel": plain(p.get("navLabel"), 20),
+                                "order": p.get("order") if isinstance(p.get("order"), int) else 0, "blocks": blocks})
+                except Exception as ex:
+                    skipped.append(f"{zid}/{p.get('slug')}：{ex}")
+                    prev = old.get(str(p.get("slug", "")))
+                    if prev:
+                        out.append(prev)
+            for p in out:
+                used.update(_page_imgs(p.get("blocks")))
+            out_z.append({"id": zid, "label": plain(label, 40) or zid, "pages": out})
+        dump("zones.json", {"_說明": "活動專區頁（只有上線的頁），由活動看板經 sync_hub.py 寫入；手改會被下次同步蓋掉。", "zones": out_z})
         for fn in os.listdir(FORUM_IMG_DIR):
             if fn.endswith(".webp") and fn not in used:
                 os.remove(os.path.join(FORUM_IMG_DIR, fn))
-        msg = f"論壇上線 {len(out)} 頁"
+        msg = "活動專區：" + "、".join(f"{z['id']} {len(z['pages'])} 頁" for z in out_z)
         if skipped:
             msg += "；這幾頁有錯、沿用上一版：" + "；".join(skipped)
             print("::warning::" + msg)
         return msg
-    except Exception as e:   # 論壇出錯不擋全站
-        print(f"::warning::論壇同步跳過，沿用上一版：{e}")
-        return f"論壇同步失敗，沿用上一版：{e}"
+    except Exception as e:   # 專區出錯不擋全站
+        print(f"::warning::活動專區同步跳過，沿用上一版：{e}")
+        return f"活動專區同步失敗，沿用上一版：{e}"
 
 
 def main():
