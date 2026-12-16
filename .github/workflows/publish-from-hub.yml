@@ -143,7 +143,7 @@ jobs:
           import json, os, urllib.request
           st = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "rctsi-hub-sync.json")))
           body = json.dumps({"status": "live", "pendingAt": st.get("pendingAt"), "run": os.environ["RUN_URL"],
-                             "message": "已部署" if os.environ.get("CHANGED") == "true" else "已部署（內容沒有變化）"}).encode()
+                             "message": ("已部署" if os.environ.get("CHANGED") == "true" else "已部署（內容沒有變化）") + ("；" + st["forum"] if st.get("forum") else "")}).encode()
           req = urllib.request.Request(os.environ["HUB_URL"] + "/api/site/export", data=body, method="POST",
                                        headers={"Authorization": "Bearer " + os.environ["SITE_EXPORT_TOKEN"], "content-type": "application/json", "User-Agent": "rctsi-site-sync"})
           print(urllib.request.urlopen(req, timeout=30).read().decode())

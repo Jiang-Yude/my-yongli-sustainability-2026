@@ -162,45 +162,77 @@ def forum_sync(exp):
         return "後台沒有論壇頁，沿用現有"
     try:
         import forum_render
-        out, used = [], set()
+        out, used, skipped = [], set(), []
         os.makedirs(FORUM_IMG_DIR, exist_ok=True)
-        if len(pages) > 20:
-            raise Stop("論壇頁超過 20 頁")
+        # 只處理上線的頁：草稿不進官網（這版沒有預覽站），也不會因為草稿有錯擋住上線頁（氖哥審程式第 3 點）
+        pages = [p for p in pages if isinstance(p, dict) and p.get("published") is True][:20]
+        try:
+            old = {p["slug"]: p for p in load("forum.json").get("pages", [])}
+        except Exception:
+            old = {}
+        live_slugs = {str(p.get("slug", "")) for p in pages}
         for p in pages:
+          try:
             slug = str(p.get("slug", ""))
             if not re.match(r"^[a-z0-9][a-z0-9-]{0,39}$", slug):
                 raise Stop(f"論壇 slug 不對：{slug}")
             blocks = p.get("blocks")
             if not isinstance(blocks, list) or not blocks or len(blocks) > 60:
-                raise Stop(f"論壇 {slug} 積木數不對")
+                raise Stop("積木數不對")
+            page_imgs = set()
             for b in blocks:
                 if not isinstance(b, dict) or b.get("type") not in FORUM_TYPES:
-                    raise Stop(f"論壇 {slug} 有不認得的積木")
-                for src in [b.get("src"), (b.get("image") or {}).get("src")]:
+                    raise Stop("有不認得的積木")
+                for src in [b.get("src"), (b.get("image") or {}).get("src") if isinstance(b.get("image"), dict) else None]:
                     if not src:
                         continue
-                    m = re.match(r"^site/([a-z0-9]{12,40})\.jpg$", str(src))
+                    m = re.match(r"^forum/([a-z0-9]{12,40})\.jpg$", str(src))
                     if m:
                         out_path = os.path.join(FORUM_IMG_DIR, m.group(1))
                         if not os.path.exists(out_path + ".webp"):
-                            save_photo(photo_src({"key": src}), 800, out_path)
-                        used.update({m.group(1) + ".webp", m.group(1) + "-s.webp"})
-                    elif not (str(src).startswith("/assets/img/") and os.path.exists(os.path.join(ROOT, str(src)[1:]))):
-                        raise Stop(f"論壇 {slug} 的圖片找不到：{src}")
-            out.append({"slug": slug, "published": p.get("published") is True, "title": str(p.get("title") or "")[:80],
-                        "description": str(p.get("description") or "")[:200], "navLabel": str(p.get("navLabel") or "")[:20],
+                            save_photo(f"{HUB}/api/site/photo?k={urllib.parse.quote(str(src))}", 800, out_path)
+                        page_imgs.update({m.group(1) + ".webp", m.group(1) + "-s.webp"})
+                    elif not (str(src).startswith("/assets/img/") and ".." not in str(src) and os.path.exists(os.path.join(ROOT, str(src)[1:]))):
+                        raise Stop(f"圖片找不到：{src}")
+                # 站內連結要連到存在的頁（或這次上線的論壇頁），不然 check.py 會擋住全站發布
+                urls = [l.get("url") for l in (b.get("links") or []) if isinstance(l, dict)] + ([b.get("url")] if b.get("type") == "button" else [])
+                for u in urls:
+                    u = str(u or "")
+                    if u.startswith("/") and not u.startswith("//"):
+                        path, _ = forum_render.local_target(u)
+                        fm = re.match(r"^forum/(?:([a-z0-9-]+)/)?index\.html$", path)
+                        ok_forum = fm and ((fm.group(1) or "index") in live_slugs)
+                        if not ok_forum and not os.path.exists(os.path.join(ROOT, path)):
+                            raise Stop(f"站內連結找不到頁：{u}")
+            forum_render.render_blocks(blocks, "../../")   # 試產一次：網址、圖片再驗
+            used.update(page_imgs)
+            # 標題、說明會被 build.py 放進 <title>、meta 與 JSON-LD：先去掉會破壞結構的符號
+            plain = lambda v, n: re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(v or ""))[:n].strip()
+            out.append({"slug": slug, "published": True, "title": plain(p.get("title"), 80),
+                        "description": plain(p.get("description"), 200), "navLabel": plain(p.get("navLabel"), 20),
                         "order": p.get("order") if isinstance(p.get("order"), int) else 0, "blocks": blocks})
-        idx = [p for p in out if p["slug"] == "index"]
-        if not idx or not idx[0]["published"]:
+          except Exception as ex:
+            # 這一頁有錯：沿用它上一版（有的話），其他頁照常更新
+            skipped.append(f"{p.get('slug')}：{ex}")
+            prev = old.get(str(p.get("slug", "")))
+            if prev:
+                out.append(prev)
+                for b in prev.get("blocks", []):
+                    for src in [b.get("src"), (b.get("image") or {}).get("src") if isinstance(b.get("image"), dict) else None]:
+                        m = re.match(r"^forum/([a-z0-9]{12,40})\.jpg$", str(src or ""))
+                        if m:
+                            used.update({m.group(1) + ".webp", m.group(1) + "-s.webp"})
+        if not any(p["slug"] == "index" for p in out):
             raise Stop("論壇首頁 index 不在或沒上線")
-        # 先試產一次（網址、圖片再驗一次），過了才寫檔
-        for p in out:
-            forum_render.render_blocks(p["blocks"], "../../")
-        dump("forum.json", {"_說明": "影響力論壇頁，由活動看板經 sync_hub.py 寫入；手改會被下次同步蓋掉。", "pages": out})
+        dump("forum.json", {"_說明": "影響力論壇頁（只有上線的頁），由活動看板經 sync_hub.py 寫入；手改會被下次同步蓋掉。", "pages": out})
         for fn in os.listdir(FORUM_IMG_DIR):
             if fn.endswith(".webp") and fn not in used:
                 os.remove(os.path.join(FORUM_IMG_DIR, fn))
-        return f"論壇 {len(out)} 頁（上線 {sum(1 for p in out if p['published'])} 頁）"
+        msg = f"論壇上線 {len(out)} 頁"
+        if skipped:
+            msg += "；這幾頁有錯、沿用上一版：" + "；".join(skipped)
+            print("::warning::" + msg)
+        return msg
     except Exception as e:   # 論壇出錯不擋全站
         print(f"::warning::論壇同步跳過，沿用上一版：{e}")
         return f"論壇同步失敗，沿用上一版：{e}"
@@ -320,7 +352,7 @@ def main():
         if fn.endswith(".webp") and fn not in used_imgs:
             os.remove(os.path.join(IMG_DIR, fn)); removed += 1
     with open(STATE, "w", encoding="utf-8") as f:
-        json.dump({"pendingAt": exp.get("pendingAt"), "items": len(hub_cards), "overrides": len(ov), "profiles": len(profs)}, f)
+        json.dump({"pendingAt": exp.get("pendingAt"), "items": len(hub_cards), "overrides": len(ov), "profiles": len(profs), "forum": forum_msg}, f)
     print(f"✅ 同步完成：後台卡 {len(hub_cards)} 張、覆寫 {len(ov)} 筆、社友 {len(profs)} 位、清掉舊照片 {removed} 個；{forum_msg}")
 
 

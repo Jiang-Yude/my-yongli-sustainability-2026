@@ -406,9 +406,13 @@ PROFILE_UPDATES = profiles_render.load_data()
 
 def main():
     # 影響力論壇（資料驅動：_build/data/forum.json，由活動看板經 sync_hub.py 寫入）：先產頁，下面再統一套頁首頁尾與 SEO
-    n_forum = forum_render.generate(os.environ.get("FORUM_PREVIEW") == "1")
-    if n_forum:
-        print(f"   論壇頁 {n_forum} 頁（forum_render）")
+    # 論壇產頁出錯不擋全站：保留現有 forum/ 檔案照常 build（氖哥審程式第 2 點）
+    try:
+        n_forum = forum_render.generate(os.environ.get("FORUM_PREVIEW") == "1")
+        if n_forum:
+            print(f"   論壇頁 {n_forum} 頁（forum_render）")
+    except Exception as ex:
+        print(f"::warning::論壇產頁失敗，沿用現有檔案：{ex}")
     pages = sorted(iter_pages())
     stats = {"zh": 0, "en": 0}; pages_meta = []; samples = []
     page_titles = {}   # 給 /stats.html 用：路徑 → 頁面標題

@@ -37,19 +37,28 @@ def safe_url(u, rel):
     if u.startswith("https://") and not re.search(r"[\s<>\"'`]", u):
         return u
     if u.startswith("/") and not u.startswith("//") and ".." not in u and re.match(r"^/[A-Za-z0-9\-._~/#?=&%]*$", u):
-        # 站內路徑轉成相對路徑，check.py 才驗得到斷鏈
-        path = u[1:]
-        if path == "" or path.endswith("/"):
-            path += "index.html"
-        return rel + path
+        # 站內路徑轉成相對路徑，check.py 才驗得到斷鏈；查詢字串與錨點先拆開（氖哥審程式第 2 點）
+        path, tail = local_target(u)
+        return rel + path + tail
     raise ValueError(f"網址不合規格：{u}")
+
+
+def local_target(u):
+    """/meetings、/meetings/、/meetings/?a=1#x → ("meetings/index.html", "?a=1#x")"""
+    m = re.match(r"^/([^?#]*)(.*)$", u)
+    path, tail = m.group(1), m.group(2)
+    if path == "" or path.endswith("/"):
+        path += "index.html"
+    elif not os.path.splitext(path)[1]:
+        path += "/index.html"
+    return path, tail
 
 
 def img_src(src, rel):
     s = str(src or "")
     if s.startswith("/assets/img/") and ".." not in s:
         return rel + s[1:], os.path.join(ROOT, s[1:])
-    m = re.match(r"^site/([a-z0-9]{12,40})\.jpg$", s)
+    m = re.match(r"^forum/([a-z0-9]{12,40})\.jpg$", s)
     if m:  # 活動看板上傳的圖：sync_hub.py 已下載轉成 assets/img/forum/hub/<名>.webp
         p = f"assets/img/forum/hub/{m.group(1)}.webp"
         return rel + p, os.path.join(ROOT, p)
@@ -168,13 +177,13 @@ def generate(preview=False):
                 f'<a href="{rel}forum/{"" if q["slug"] == "index" else q["slug"] + "/"}index.html"{CUR if q is p else ""}>{e(q.get("navLabel") or q.get("title"))}</a>'
                 for q in live) + "</div></nav>"
         main = f'<main class="fm" id="top-fm">\n{MARK}\n{nav}\n{render_blocks(p.get("blocks", []), rel)}\n</main>'
-        title = p.get("title") or "2027 扶輪影響力論壇"
+        title = re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(p.get("title") or "")).strip() or "2027 扶輪影響力論壇"
         if slug != "index" and "影響力論壇" not in title:
             title += "｜2027 扶輪影響力論壇"
-        doc = (shell.replace("{{TITLE}}", e(title + " — 台北永續影響力扶輪社"))
-                    .replace("{{DESC}}", e(p.get("description") or title))
-                    .replace("{{MAIN}}", main).replace("{{CSS}}", CSS)
-                    .replace('href="../assets/css/common.css', f'href="{rel}assets/css/common.css'))
+        # 一次替換：使用者文字填進去之後不會再被當成佔位符（氖哥審程式第 1 點）
+        vals = {"TITLE": e(title + " — 台北永續影響力扶輪社"), "DESC": e(re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(p.get("description") or "")).strip() or title), "MAIN": main, "CSS": CSS}
+        base = shell.replace('href="../assets/css/common.css', f'href="{rel}assets/css/common.css')
+        doc = re.sub(r"\{\{(TITLE|DESC|MAIN|CSS)\}\}", lambda m: vals[m.group(1)], base)
         path = page_path(slug)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         # build.py 之後會再改寫 head 與頁首頁尾；內容沒變就不重寫，dateModified 才不會亂跳
