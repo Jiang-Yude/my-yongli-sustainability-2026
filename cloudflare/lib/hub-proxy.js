@@ -8,7 +8,7 @@ export const HUB_ORIGIN = "https://rotary-hub-v7n2x8.pages.dev";
 // 不轉給看板的請求標頭：主機名稱與 Cloudflare 自己加的標頭由 fetch 重新產生
 const DROP_REQ = new Set(["host", "content-length", "connection", "keep-alive", "transfer-encoding", "upgrade",
   "cf-connecting-ip", "cf-ipcountry", "cf-ray", "cf-visitor", "cf-worker", "x-forwarded-for", "x-forwarded-host",
-  "x-forwarded-proto", "x-real-ip", "x-rctsi-proxy"]);
+  "x-forwarded-proto", "x-real-ip", "x-rctsi-proxy", "x-rctsi-client-ip"]);
 
 // 把看板回來的一個 Set-Cookie 改成存在官網底下：拿掉 Domain（沒有 Domain 瀏覽器就存在目前網址 rctsi.3481.org）
 export function rewriteSetCookie(line) {
@@ -39,6 +39,8 @@ export async function proxyToHub(request, { hubOrigin = HUB_ORIGIN, fetchImpl = 
   headers.set("x-forwarded-proto", url.protocol.replace(":", ""));
   const ip = request.headers.get("cf-connecting-ip");
   if (ip) headers.set("x-forwarded-for", ip);
+  // 2026-12-20 Codex 審：Cloudflare 跨帳戶子請求可能改寫 x-forwarded-for，另用專用標頭帶使用者 IP，看板驗過密語才信
+  if (ip) headers.set("x-rctsi-client-ip", ip);
   if (secret) headers.set("x-rctsi-proxy", secret);
 
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
@@ -56,9 +58,18 @@ export async function proxyToHub(request, { hubOrigin = HUB_ORIGIN, fetchImpl = 
 
   const out = new Headers(resp.headers);
   // Set-Cookie 可能有好幾個，要一個一個改，不能用 get() 合併成一串
-  const cookies = typeof resp.headers.getSetCookie === "function" ? resp.headers.getSetCookie() : [];
+  // 2026-12-20 Codex 審：沒有 getSetCookie 時不能默默丟掉 cookie（登入會失敗又看不出原因），改用 Workers 的 getAll
+  // 兩個都沒有就明確回錯，不用 get() 合併成一串再切（Expires 本身含逗號，會切壞）
+  const cookies = typeof resp.headers.getSetCookie === "function" ? resp.headers.getSetCookie()
+    : typeof resp.headers.getAll === "function" ? resp.headers.getAll("set-cookie")
+    : null;
+  if (cookies === null && resp.headers.get("set-cookie")) {
+    return new Response(JSON.stringify({ ok: false, error: "轉接環境無法逐筆處理 cookie" }), {
+      status: 502, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
   out.delete("set-cookie");
-  for (const c of cookies) out.append("set-cookie", rewriteSetCookie(c));
+  for (const c of cookies || []) out.append("set-cookie", rewriteSetCookie(c));
   const loc = resp.headers.get("location");
   if (loc) out.set("location", rewriteLocation(loc, url.origin, hubOrigin));
 

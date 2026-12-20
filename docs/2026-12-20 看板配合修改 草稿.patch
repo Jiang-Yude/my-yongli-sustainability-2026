@@ -21,10 +21,10 @@ index 84964ca..1cff00f 100644
    if (fails >= MAX_FAILS) return { ok: false, status: 429, error: '密碼錯太多次，這個來源鎖定 1 小時' };
 diff --git a/functions/api/_proxy.js b/functions/api/_proxy.js
 new file mode 100644
-index 0000000..3ac2f4e
+index 0000000..92106c5
 --- /dev/null
 +++ b/functions/api/_proxy.js
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +/**
 + * 官網轉接（2026-12-20 草稿，配合官網 rctsi.3481.org 計劃書第 1 段）。
 + * 官網把 rctsi.3481.org/api/* 原封轉來這裡，並帶 x-forwarded-host、x-forwarded-proto、x-forwarded-for。
@@ -32,7 +32,7 @@ index 0000000..3ac2f4e
 + *   publicOrigin：使用者眼中的網址。只認白名單裡的官網，其他一律用本站網址。
 + *     用在 Google 登入回呼網址（login 與 callback 兩邊要一樣），以及寫入時的來源檢查。
 + *     瀏覽器跨站送請求不能自己加 x-forwarded-host（會先被預檢擋下），所以拿它來放寬來源檢查是安全的。
-+ *   clientIp：真的使用者 IP。只有帶對 HUB_PROXY_SECRET（官網與看板設同一把 Pages secret）才信 x-forwarded-for，
++ *   clientIp：真的使用者 IP。只有帶對 HUB_PROXY_SECRET（官網與看板設同一把 Pages secret）才信 x-rctsi-client-ip（沒有才看 x-forwarded-for），
 + *     不然任何人都能自己填 IP 繞過密碼錯誤鎖定。沒設這把就照舊看 cf-connecting-ip。
 + * 這支不引用其他檔案，排程器（worker）引用 _auth.js 時也不會多帶東西。
 + */
@@ -66,8 +66,9 @@ index 0000000..3ac2f4e
 +export function clientIp(request, env) {
 +  const s = env && env.HUB_PROXY_SECRET, got = request.headers.get('x-rctsi-proxy');
 +  if (s && got && same(s, got)) {
-+    const xff = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
-+    if (xff) return xff.slice(0, 64);
++    // 2026-12-20 Codex 審：Cloudflare 跨帳戶子請求可能改寫 x-forwarded-for，先看官網專用標頭，只收 IPv4／IPv6 字元
++    const ip = (request.headers.get('x-rctsi-client-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0]).trim();
++    if (/^[0-9a-fA-F:.]{2,45}$/.test(ip)) return ip;
 +  }
 +  return (request.headers.get('cf-connecting-ip') || 'unknown').slice(0, 64);
 +}
@@ -178,10 +179,10 @@ index 6a5d59b..736a607 100644
    g.searchParams.set('state', state);
 diff --git a/test/proxy.test.mjs b/test/proxy.test.mjs
 new file mode 100644
-index 0000000..4f84dc6
+index 0000000..fac2cf6
 --- /dev/null
 +++ b/test/proxy.test.mjs
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,44 @@
 +// 官網轉接配合修改的測試（2026-12-20 草稿）。跑法：node test/proxy.test.mjs
 +import { publicOrigin, originOk, clientIp } from '../functions/api/_proxy.js';
 +import { sameOrigin } from '../functions/api/_session.js';
@@ -212,6 +213,9 @@ index 0000000..4f84dc6
 +ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '1.2.3.4' }), {}) === '9.9.9.9', '沒設密語：看 cf-connecting-ip');
 +ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '1.2.3.4', 'x-rctsi-proxy': 'bad' }), env) === '9.9.9.9', '密語錯：不信 x-forwarded-for');
 +ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '1.2.3.4, 5.6.7.8', 'x-rctsi-proxy': 'sek' }), env) === '1.2.3.4', '密語對：用真的使用者 IP');
++ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '8.8.8.8', 'x-rctsi-client-ip': '1.2.3.4', 'x-rctsi-proxy': 'sek' }), env) === '1.2.3.4', '密語對：先看官網專用標頭');
++ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-rctsi-client-ip': '1.2.3.4', 'x-rctsi-proxy': 'bad' }), env) === '9.9.9.9', '密語錯：專用標頭也不信');
++ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-rctsi-client-ip': '<script>', 'x-rctsi-proxy': 'sek' }), env) === '9.9.9.9', '不像 IP 的值不收');
 +
 +{
 +  const e = { GOOGLE_CLIENT_ID: 'cid' };

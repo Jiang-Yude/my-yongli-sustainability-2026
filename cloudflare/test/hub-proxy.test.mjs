@@ -25,6 +25,7 @@ test("GET /api/me：網址、查詢字串、cookie 原封轉給看板", async ()
   assert.equal(init.headers.get("x-forwarded-host"), "rctsi.3481.org");
   assert.equal(init.headers.get("x-forwarded-proto"), "https");
   assert.equal(init.headers.get("x-forwarded-for"), "1.2.3.4");
+  assert.equal(init.headers.get("x-rctsi-client-ip"), "1.2.3.4");
   assert.equal(init.headers.get("host"), null);
 });
 
@@ -87,10 +88,26 @@ test("不是 /api/ 開頭的不轉", async () => {
 
 test("轉接密語：有設才帶，使用者自己帶的一律丟掉", async () => {
   const hub = fakeHub(() => new Response("ok"));
-  const forged = { headers: { "x-rctsi-proxy": "forged", "x-forwarded-host": "evil.example" } };
+  const forged = { headers: { "x-rctsi-proxy": "forged", "x-forwarded-host": "evil.example", "x-rctsi-client-ip": "6.6.6.6" } };
   await proxyToHub(new Request("https://rctsi.3481.org/api/me", forged), { fetchImpl: hub.fetchImpl });
   assert.equal(hub.calls[0].init.headers.get("x-rctsi-proxy"), null);
   assert.equal(hub.calls[0].init.headers.get("x-forwarded-host"), "rctsi.3481.org");
+  assert.equal(hub.calls[0].init.headers.get("x-rctsi-client-ip"), null);
   await proxyToHub(new Request("https://rctsi.3481.org/api/me", forged), { fetchImpl: hub.fetchImpl, secret: "s3" });
   assert.equal(hub.calls[1].init.headers.get("x-rctsi-proxy"), "s3");
+});
+
+test("回應沒有 getSetCookie 時改用 getAll，不默默丟 cookie", async () => {
+  const fake = { status: 200, body: null, headers: {
+    forEach() {}, get: k => (k === "set-cookie" ? "a=1; Domain=x.dev" : null),
+    getAll: k => (k === "set-cookie" ? ["a=1; Domain=x.dev; Path=/", "b=2; Path=/api/auth"] : []),
+  } };
+  const res = await proxyToHub(new Request("https://rctsi.3481.org/api/me"), { fetchImpl: async () => fake });
+  assert.deepEqual(res.headers.getSetCookie(), ["a=1; Path=/", "b=2; Path=/api/auth"]);
+});
+
+test("兩種逐筆讀 cookie 的方法都沒有：明確回 502，不默默丟", async () => {
+  const fake = { status: 200, body: null, headers: { forEach() {}, get: k => (k === "set-cookie" ? "a=1, b=2" : null) } };
+  const res = await proxyToHub(new Request("https://rctsi.3481.org/api/me"), { fetchImpl: async () => fake });
+  assert.equal(res.status, 502);
 });
