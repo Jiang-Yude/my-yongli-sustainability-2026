@@ -51,19 +51,21 @@ test("Set-Cookie：多個都保留，Domain 拿掉，其他屬性不動", async 
   ]);
 });
 
-test("轉址：指回看板的改成官網，指去 Google 的不動", async () => {
-  assert.equal(rewriteLocation(HUB_ORIGIN + "/#me", "https://rctsi.3481.org"), "https://rctsi.3481.org/#me");
-  assert.equal(rewriteLocation(HUB_ORIGIN, "https://rctsi.3481.org"), "https://rctsi.3481.org");
+test("轉址：指回看板 /api/ 的改成官網，看板靜態檔與 Google 的不動", async () => {
+  assert.equal(rewriteLocation(HUB_ORIGIN + "/api/me?x=1", "https://rctsi.3481.org"), "https://rctsi.3481.org/api/me?x=1");
+  assert.equal(rewriteLocation(HUB_ORIGIN + "/data/photos/a.webp", "https://rctsi.3481.org"), HUB_ORIGIN + "/data/photos/a.webp");
+  assert.equal(rewriteLocation(HUB_ORIGIN + "/", "https://rctsi.3481.org"), HUB_ORIGIN + "/");
   assert.equal(rewriteLocation("/forum/", "https://rctsi.3481.org"), "/forum/");
   const g = "https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=" + encodeURIComponent(HUB_ORIGIN + "/api/auth/callback");
   assert.equal(rewriteLocation(g, "https://rctsi.3481.org"), g);
   // 長得像但不是看板網域，不改
   assert.equal(rewriteLocation(HUB_ORIGIN + ".evil.example/x", "https://rctsi.3481.org"), HUB_ORIGIN + ".evil.example/x");
 
-  const hub = fakeHub(() => new Response(null, { status: 302, headers: { location: HUB_ORIGIN + "/forum/" } }));
+  // 看板登入完成回的是相對路徑，原樣交給瀏覽器
+  const hub = fakeHub(() => new Response(null, { status: 302, headers: { location: "/forum/" } }));
   const res = await proxyToHub(new Request("https://rctsi.3481.org/api/auth/callback?code=x&state=y"), { fetchImpl: hub.fetchImpl });
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get("location"), "https://rctsi.3481.org/forum/");
+  assert.equal(res.headers.get("location"), "/forum/");
 });
 
 test("rewriteSetCookie 大小寫與空白", () => {
@@ -81,4 +83,14 @@ test("不是 /api/ 開頭的不轉", async () => {
   const res = await proxyToHub(new Request("https://rctsi.3481.org/forum/"), { fetchImpl: hub.fetchImpl });
   assert.equal(res.status, 404);
   assert.equal(hub.calls.length, 0);
+});
+
+test("轉接密語：有設才帶，使用者自己帶的一律丟掉", async () => {
+  const hub = fakeHub(() => new Response("ok"));
+  const forged = { headers: { "x-rctsi-proxy": "forged", "x-forwarded-host": "evil.example" } };
+  await proxyToHub(new Request("https://rctsi.3481.org/api/me", forged), { fetchImpl: hub.fetchImpl });
+  assert.equal(hub.calls[0].init.headers.get("x-rctsi-proxy"), null);
+  assert.equal(hub.calls[0].init.headers.get("x-forwarded-host"), "rctsi.3481.org");
+  await proxyToHub(new Request("https://rctsi.3481.org/api/me", forged), { fetchImpl: hub.fetchImpl, secret: "s3" });
+  assert.equal(hub.calls[1].init.headers.get("x-rctsi-proxy"), "s3");
 });

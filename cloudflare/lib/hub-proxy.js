@@ -8,23 +8,26 @@ export const HUB_ORIGIN = "https://rotary-hub-v7n2x8.pages.dev";
 // 不轉給看板的請求標頭：主機名稱與 Cloudflare 自己加的標頭由 fetch 重新產生
 const DROP_REQ = new Set(["host", "content-length", "connection", "keep-alive", "transfer-encoding", "upgrade",
   "cf-connecting-ip", "cf-ipcountry", "cf-ray", "cf-visitor", "cf-worker", "x-forwarded-for", "x-forwarded-host",
-  "x-forwarded-proto", "x-real-ip"]);
+  "x-forwarded-proto", "x-real-ip", "x-rctsi-proxy"]);
 
 // 把看板回來的一個 Set-Cookie 改成存在官網底下：拿掉 Domain（沒有 Domain 瀏覽器就存在目前網址 rctsi.3481.org）
 export function rewriteSetCookie(line) {
   return line.split(";").map(s => s.trim()).filter(s => s && !/^domain=/i.test(s)).join("; ");
 }
 
-// 看板回的轉址如果指回看板自己的網址，改成官網網址，免得使用者被帶離官網
+// 看板回的轉址如果指回看板自己的 /api/，改成官網網址（官網會再轉接）。
+// 其他指回看板的（例如 /api/site/pubimg 轉去看板的靜態照片 /data/...）官網沒有那個檔，維持看板網址不改。
+// 看板登入完成的轉址是相對路徑（/forum/ 這種），瀏覽器本來就會留在官網，不用改。
 export function rewriteLocation(loc, publicOrigin, hubOrigin = HUB_ORIGIN) {
   if (!loc) return loc;
-  if (loc === hubOrigin || loc.startsWith(hubOrigin + "/") || loc.startsWith(hubOrigin + "?") || loc.startsWith(hubOrigin + "#")) {
-    return publicOrigin + loc.slice(hubOrigin.length);
-  }
+  if (loc.startsWith(hubOrigin + "/api/")) return publicOrigin + loc.slice(hubOrigin.length);
   return loc;
 }
 
-export async function proxyToHub(request, { hubOrigin = HUB_ORIGIN, fetchImpl = fetch } = {}) {
+// secret：官網與看板兩邊設同一把 HUB_PROXY_SECRET（Pages secret，只有江江能設）。
+// 有這把，看板才會相信 x-forwarded-for 是真的使用者 IP（看板用 IP 做密碼錯誤鎖定與 AI 申請次數限制）。
+// 沒設也能轉接，只是看板看到的 IP 全是官網這台，一人打錯密碼可能鎖到大家（見計劃書風險七）。
+export async function proxyToHub(request, { hubOrigin = HUB_ORIGIN, fetchImpl = fetch, secret = "" } = {}) {
   const url = new URL(request.url);
   if (!url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
   const target = hubOrigin + url.pathname + url.search;
@@ -36,6 +39,7 @@ export async function proxyToHub(request, { hubOrigin = HUB_ORIGIN, fetchImpl = 
   headers.set("x-forwarded-proto", url.protocol.replace(":", ""));
   const ip = request.headers.get("cf-connecting-ip");
   if (ip) headers.set("x-forwarded-for", ip);
+  if (secret) headers.set("x-rctsi-proxy", secret);
 
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
   const init = { method: request.method, headers, redirect: "manual" };

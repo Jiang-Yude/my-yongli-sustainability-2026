@@ -2,8 +2,8 @@
  * 同一頁：路人只看到宣傳內容；社友登入後，這裡多出「社友協作區」。
  * 協作內容一律登入後向 /api/me（經官網轉接到活動看板）抓，不寫進靜態 HTML。
  * 沒登入、/api/me 不存在（例如轉接還沒上線、GitHub Pages 鏡像）、或出錯，整區都不出現。
- * /api/me 回傳格式依看板首頁實測：{ ok, user: { name, picture, perms, ... } | null, loginReady }
- * 「哪些人算社友」（例如看 user.perms 或會員身分欄位）待在本機看板 repo 核對，目前只要有登入就顯示佔位。
+ * /api/me 回傳格式（看板 functions/api/me.js 已核對）：{ ok, user: { name, role, roleLabel, perms, ... } | null, loginReady }
+ * 社友才顯示：看板身分 role 是 member（社友）、secretary、president、owner；guest（路人，剛登入還沒被設身分）不顯示。
  */
 (function () {
   var mount = document.getElementById("member-zone");
@@ -15,7 +15,7 @@
       return r.json();
     })
     .then(function (j) {
-      if (!j || !j.user) return;
+      if (!j || !j.user || !j.user.role || j.user.role === "guest") return;
       var name = String(j.user.name || "社友");
       mount.innerHTML =
         '<div class="wrap"><h2>社友協作區</h2>' +

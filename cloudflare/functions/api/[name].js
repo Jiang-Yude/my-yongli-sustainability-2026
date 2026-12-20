@@ -12,7 +12,7 @@ export async function onRequest(context) {
   const name = context.params.name;
   if (typeof name !== "string") return new Response("Not found", { status: 404 });
   // 官網沒有的一層 API（例如 /api/me、/api/events）轉給活動看板（2026-12-20 第 1 段草稿）
-  if (!Object.hasOwn(HANDLERS, name)) return proxyToHub(context.request);
+  if (!Object.hasOwn(HANDLERS, name)) return proxyToHub(context.request, { secret: context.env.HUB_PROXY_SECRET || "" });
   const handler = HANDLERS[name];
 
   const { request, env } = context;

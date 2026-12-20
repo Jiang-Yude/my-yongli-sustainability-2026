@@ -1,0 +1,225 @@
+diff --git a/functions/api/_auth.js b/functions/api/_auth.js
+index 84964ca..1cff00f 100644
+--- a/functions/api/_auth.js
++++ b/functions/api/_auth.js
+@@ -13,6 +13,7 @@
+  *   同一個來源錯 5 次鎖 1 小時；每天花到上限就不再叫模型，密碼被猜到也燒不了多少。
+  * KV 是最終一致，不同機房的錯誤計數可能晚幾十秒才看得到，所以鎖定不是絕對，每日上限才是底線。
+  */
++import { clientIp } from './_proxy.js';
+ 
+ const FAIL_PREFIX = 'rotary:authfail:';
+ const SPEND_PREFIX = 'rotary:spend:';
+@@ -41,7 +42,7 @@ export async function checkAuth(request, env, kv, { allowCron = true, secretName
+   const secret = env[secretName];
+   if (!secret) return { ok: false, status: 503, error: `還沒設密碼（${secretName}）` };
+ 
+-  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
++  const ip = clientIp(request, env);   // 經官網轉接時看真的使用者 IP（要有 HUB_PROXY_SECRET，2026-12-20）
+   const failKey = FAIL_PREFIX + ip;
+   const fails = Number(await kv.get(failKey) || 0);
+   if (fails >= MAX_FAILS) return { ok: false, status: 429, error: '密碼錯太多次，這個來源鎖定 1 小時' };
+diff --git a/functions/api/_proxy.js b/functions/api/_proxy.js
+new file mode 100644
+index 0000000..3ac2f4e
+--- /dev/null
++++ b/functions/api/_proxy.js
+@@ -0,0 +1,46 @@
++/**
++ * 官網轉接（2026-12-20 草稿，配合官網 rctsi.3481.org 計劃書第 1 段）。
++ * 官網把 rctsi.3481.org/api/* 原封轉來這裡，並帶 x-forwarded-host、x-forwarded-proto、x-forwarded-for。
++ *
++ *   publicOrigin：使用者眼中的網址。只認白名單裡的官網，其他一律用本站網址。
++ *     用在 Google 登入回呼網址（login 與 callback 兩邊要一樣），以及寫入時的來源檢查。
++ *     瀏覽器跨站送請求不能自己加 x-forwarded-host（會先被預檢擋下），所以拿它來放寬來源檢查是安全的。
++ *   clientIp：真的使用者 IP。只有帶對 HUB_PROXY_SECRET（官網與看板設同一把 Pages secret）才信 x-forwarded-for，
++ *     不然任何人都能自己填 IP 繞過密碼錯誤鎖定。沒設這把就照舊看 cf-connecting-ip。
++ * 這支不引用其他檔案，排程器（worker）引用 _auth.js 時也不會多帶東西。
++ */
++export const PUBLIC_ORIGINS = ['https://rctsi.3481.org'];
++
++export function forwardedOrigin(request) {
++  const host = request.headers.get('x-forwarded-host');
++  if (!host) return null;
++  const o = `${request.headers.get('x-forwarded-proto') === 'http' ? 'http' : 'https'}://${host.trim().toLowerCase()}`;
++  return PUBLIC_ORIGINS.includes(o) ? o : null;
++}
++
++export const publicOrigin = request => forwardedOrigin(request) || new URL(request.url).origin;
++
++/** 來源網址是本站，或是經官網轉接、而且來源就是官網 */
++export function originOk(request, origin) {
++  if (!origin) return false;
++  if (origin === new URL(request.url).origin) return true;
++  const f = forwardedOrigin(request);
++  return !!f && origin === f;
++}
++
++function same(a, b) {
++  const enc = new TextEncoder();
++  const x = enc.encode(String(a)), y = enc.encode(String(b));
++  let d = x.length ^ y.length;
++  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] || 0) ^ (y[i] || 0);
++  return d === 0;
++}
++
++export function clientIp(request, env) {
++  const s = env && env.HUB_PROXY_SECRET, got = request.headers.get('x-rctsi-proxy');
++  if (s && got && same(s, got)) {
++    const xff = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
++    if (xff) return xff.slice(0, 64);
++  }
++  return (request.headers.get('cf-connecting-ip') || 'unknown').slice(0, 64);
++}
+diff --git a/functions/api/_session.js b/functions/api/_session.js
+index f55b910..da1bc6c 100644
+--- a/functions/api/_session.js
++++ b/functions/api/_session.js
+@@ -67,6 +67,8 @@ export const KEY_SCOPES = {
+   forum: { label: '只限活動專區', perms: ['zones'] },
+ };
+ 
++import { originOk } from './_proxy.js';
++
+ export const USER_PREFIX = 'rotary:user:';
+ export const COOKIE = 'rh_s';
+ const SESSION_DAYS = 30;
+@@ -240,6 +242,6 @@ export const can = (user, perm) => !!user && user.perms.includes(perm);
+ export function sameOrigin(request) {
+   if (hasAiAuth(request)) return true;
+   const o = request.headers.get('origin');
+-  if (o) return o === new URL(request.url).origin;
++  if (o) return originOk(request, o);   // 本站，或經官網轉接而且來源是官網（2026-12-20）
+   return request.headers.get('sec-fetch-site') === 'same-origin';
+ }
+diff --git a/functions/api/ai/_ai.js b/functions/api/ai/_ai.js
+index 0b9a7a5..6891f42 100644
+--- a/functions/api/ai/_ai.js
++++ b/functions/api/ai/_ai.js
+@@ -9,6 +9,7 @@
+  * 鑰匙權限＝本人當下的身分（每次查），拿掉 members。180 天到期，可撤銷。
+  */
+ export { aiDb, sha256, randomToken } from '../_session.js';
++import { originOk } from '../_proxy.js';
+ 
+ export const PENDING_MS = 10 * 60 * 1000;
+ export const KEY_DAYS = 180;
+@@ -56,6 +57,6 @@ export async function smallJson(request) {
+ }
+ 
+ /** 核准、拒絕、管理鑰匙這些用 cookie 的寫入：一定要帶 Origin 而且是本站（比一般 sameOrigin 嚴，Codex 審）。 */
+-export const strictOrigin = request => request.headers.get('origin') === new URL(request.url).origin;
++export const strictOrigin = request => originOk(request, request.headers.get('origin'));   // 2026-12-20 也認經官網轉接
+ 
+ export const keyPub = k => ({ id: k.id, email: k.email, label: k.label, client: k.client, createdAt: k.created_at, lastAt: k.last_at, exp: k.exp, scope: k.scope || null });
+diff --git a/functions/api/ai/start.js b/functions/api/ai/start.js
+index e1fb92a..5bbdb74 100644
+--- a/functions/api/ai/start.js
++++ b/functions/api/ai/start.js
+@@ -4,6 +4,7 @@
+  * 限流：同一個 IP 每小時 START_PER_IP_HOUR 次、全站每小時 START_PER_HOUR 次；body 最多 2KB。
+  */
+ import { json, aiDb, sha256, randomToken, userCode, cleanLabel, smallJson, PENDING_MS, START_PER_IP_HOUR, START_PER_HOUR } from './_ai.js';
++import { clientIp } from '../_proxy.js';
+ 
+ export async function onRequestPost({ request, env }) {
+   const { body, tooBig, bad } = await smallJson(request);
+@@ -11,7 +12,7 @@ export async function onRequestPost({ request, env }) {
+   if (bad) return json({ ok: false, error: '格式不對' }, 400);
+   const D = await aiDb(env);
+   const now = Date.now();
+-  const ip = (request.headers.get('cf-connecting-ip') || 'unknown').slice(0, 64);
++  const ip = clientIp(request, env);   // 經官網轉接時看真的使用者 IP（要有 HUB_PROXY_SECRET）
+   await D.prepare(`DELETE FROM ai_devices WHERE exp < ?`).bind(now - 3600000).run();   // 清掉過期一小時以上的號碼牌
+   const hourAgo = now - 3600000;
+   const byIp = await D.prepare(`SELECT COUNT(*) AS n FROM ai_devices WHERE ip = ? AND created_at > ?`).bind(ip, hourAgo).first();
+diff --git a/functions/api/auth/callback.js b/functions/api/auth/callback.js
+index 1cde918..595668b 100644
+--- a/functions/api/auth/callback.js
++++ b/functions/api/auth/callback.js
+@@ -9,6 +9,7 @@
+  */
+ import { cookieHeader, readCookie, sessionCookie, getUserRecord, putUserRecord, normEmail } from '../_session.js';
+ import { safeNext } from './login.js';
++import { publicOrigin } from '../_proxy.js';
+ 
+ const page = (msg, status = 400) => new Response(
+   `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">` +
+@@ -43,7 +44,7 @@ export async function onRequestGet({ request, env }) {
+       code: url.searchParams.get('code') || '',
+       client_id: env.GOOGLE_CLIENT_ID,
+       client_secret: env.GOOGLE_CLIENT_SECRET,
+-      redirect_uri: `${url.origin}/api/auth/callback`,
++      redirect_uri: `${publicOrigin(request)}/api/auth/callback`,   // 要跟 login 送出的一樣
+       grant_type: 'authorization_code',
+     }),
+   });
+diff --git a/functions/api/auth/login.js b/functions/api/auth/login.js
+index 6a5d59b..736a607 100644
+--- a/functions/api/auth/login.js
++++ b/functions/api/auth/login.js
+@@ -4,6 +4,7 @@
+  * next 只收本站的路徑（/ 開頭、不是 //），不收外站網址，免得被拿去做轉址詐騙。
+  */
+ import { cookieHeader } from '../_session.js';
++import { publicOrigin } from '../_proxy.js';
+ 
+ // 2026-11-22 氖哥審：只看開頭擋不住 /%09/evil.com（瀏覽器會丟掉 tab 變成 //evil.com），
+ // 所以先擋控制字元，再實際解析一次，確定還在本站。
+@@ -25,7 +26,8 @@ export async function onRequestGet({ request, env }) {
+ 
+   const g = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+   g.searchParams.set('client_id', env.GOOGLE_CLIENT_ID);
+-  g.searchParams.set('redirect_uri', `${url.origin}/api/auth/callback`);
++  // 經官網轉接時用官網網址（2026-12-20），callback 那邊要算出一樣的
++  g.searchParams.set('redirect_uri', `${publicOrigin(request)}/api/auth/callback`);
+   g.searchParams.set('response_type', 'code');
+   g.searchParams.set('scope', 'openid email profile');
+   g.searchParams.set('state', state);
+diff --git a/test/proxy.test.mjs b/test/proxy.test.mjs
+new file mode 100644
+index 0000000..4f84dc6
+--- /dev/null
++++ b/test/proxy.test.mjs
+@@ -0,0 +1,41 @@
++// 官網轉接配合修改的測試（2026-12-20 草稿）。跑法：node test/proxy.test.mjs
++import { publicOrigin, originOk, clientIp } from '../functions/api/_proxy.js';
++import { sameOrigin } from '../functions/api/_session.js';
++import { strictOrigin } from '../functions/api/ai/_ai.js';
++import { onRequestGet as login } from '../functions/api/auth/login.js';
++
++let pass = 0, fail = 0;
++const ok = (c, n) => { if (c) pass++; else { fail++; console.log('✗', n); } };
++const HUB = 'https://rotary-hub-v7n2x8.pages.dev';
++const R = (h = {}, method = 'GET', path = '/api/me') => new Request(HUB + path, { method, headers: h });
++const FWD = { 'x-forwarded-host': 'rctsi.3481.org', 'x-forwarded-proto': 'https' };
++
++ok(publicOrigin(R()) === HUB, '沒轉接：本站網址');
++ok(publicOrigin(R(FWD)) === 'https://rctsi.3481.org', '經官網轉接：官網網址');
++ok(publicOrigin(R({ 'x-forwarded-host': 'evil.example' })) === HUB, '不在白名單的主機不認');
++ok(publicOrigin(R({ 'x-forwarded-host': 'rctsi.3481.org', 'x-forwarded-proto': 'http' })) === HUB, 'http 版官網不在白名單');
++
++ok(sameOrigin(R({ origin: HUB }, 'POST')), '本站來源照舊通過');
++ok(sameOrigin(R({ origin: 'https://rctsi.3481.org', ...FWD }, 'POST')), '經官網轉接、來源官網：通過');
++ok(!sameOrigin(R({ origin: 'https://rctsi.3481.org' }, 'POST')), '沒經轉接卻說來源是官網：擋');
++ok(!sameOrigin(R({ origin: 'https://evil.example', ...FWD }, 'POST')), '經轉接但來源是別站：擋');
++ok(!sameOrigin(R({}, 'POST')), '沒帶來源照舊擋');
++ok(strictOrigin(R({ origin: 'https://rctsi.3481.org', ...FWD }, 'POST')), 'AI 核准頁也認官網');
++ok(!strictOrigin(R({ origin: 'https://evil.example', ...FWD }, 'POST')), 'AI 核准頁擋別站');
++ok(!originOk(R(FWD), null), '沒有來源不算');
++
++const env = { HUB_PROXY_SECRET: 'sek' };
++ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '1.2.3.4' }), {}) === '9.9.9.9', '沒設密語：看 cf-connecting-ip');
++ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '1.2.3.4', 'x-rctsi-proxy': 'bad' }), env) === '9.9.9.9', '密語錯：不信 x-forwarded-for');
++ok(clientIp(R({ 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '1.2.3.4, 5.6.7.8', 'x-rctsi-proxy': 'sek' }), env) === '1.2.3.4', '密語對：用真的使用者 IP');
++
++{
++  const e = { GOOGLE_CLIENT_ID: 'cid' };
++  const a = await login({ request: R({}, 'GET', '/api/auth/login?next=/forum/'), env: e });
++  ok(new URL(a.headers.get('location')).searchParams.get('redirect_uri') === HUB + '/api/auth/callback', '直接到看板登入：回呼是看板');
++  const b = await login({ request: R(FWD, 'GET', '/api/auth/login?next=/forum/'), env: e });
++  ok(new URL(b.headers.get('location')).searchParams.get('redirect_uri') === 'https://rctsi.3481.org/api/auth/callback', '經官網登入：回呼是官網');
++}
++
++console.log(`proxy: ${pass} 過、${fail} 沒過`);
++process.exit(fail ? 1 : 0);

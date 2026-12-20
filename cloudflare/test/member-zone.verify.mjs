@@ -7,7 +7,8 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.env.BASE || "http://127.0.0.1:8790";
 const cases = [
   { name: "未登入", status: 200, body: { ok: true, user: null, loginReady: true }, expectShown: false },
-  { name: "已登入", status: 200, body: { ok: true, user: { name: "<b>測試社友</b>", perms: [] }, loginReady: true }, expectShown: true },
+  { name: "登入但還是路人", status: 200, body: { ok: true, user: { name: "路人甲", role: "guest", perms: [] }, loginReady: true }, expectShown: false },
+  { name: "登入的社友", status: 200, body: { ok: true, user: { name: "<b>測試社友</b>", role: "member", perms: ["own_profile"] }, loginReady: true }, expectShown: true },
   { name: "/api/me 不存在", status: 404, body: "Not found", expectShown: false },
 ];
 
