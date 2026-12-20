@@ -4,14 +4,15 @@ import chat from "../../../v7/api/chat.js";
 import chatLog from "../../../v7/api/chat-log.js";
 import statsAdmin from "../../../v7/api/stats-admin.js";
 import view from "../../../v7/api/view.js";
+import { proxyToHub } from "../../lib/hub-proxy.js";
 
 const HANDLERS = { chat, "chat-log": chatLog, "stats-admin": statsAdmin, view };
 
 export async function onRequest(context) {
   const name = context.params.name;
-  if (typeof name !== "string" || !Object.hasOwn(HANDLERS, name)) {
-    return new Response("Not found", { status: 404 });
-  }
+  if (typeof name !== "string") return new Response("Not found", { status: 404 });
+  // 官網沒有的一層 API（例如 /api/me、/api/events）轉給活動看板（2026-12-20 第 1 段草稿）
+  if (!Object.hasOwn(HANDLERS, name)) return proxyToHub(context.request);
   const handler = HANDLERS[name];
 
   const { request, env } = context;

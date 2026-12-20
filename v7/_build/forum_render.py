@@ -148,6 +148,11 @@ ZONE_RE = re.compile(r"^[a-z][a-z0-9-]{1,29}$")
 SKIP_DIRS = {"_build", "assets", "en", "api", "profiles", "meetings", "services", ".git"}
 
 
+def member_zone(rel):
+    """社友協作區掛載點（未登入是 hidden，什麼都看不到）。forum/index.html 手寫版也放同一段。"""
+    return f'<section id="member-zone" aria-label="社友協作區" hidden></section><script src="{rel}assets/js/member-zone.js" defer></script>\n'
+
+
 def page_path(zid, slug):
     return os.path.join(ROOT, zid, "index.html") if slug == "index" else os.path.join(ROOT, zid, slug, "index.html")
 
@@ -211,7 +216,9 @@ def generate(preview=False):
                 nav = f'<nav class="fnav" aria-label="{e(label)} 分頁"><div class="wrap">' + "".join(
                     f'<a href="{rel}{zid}/{"" if q["slug"] == "index" else q["slug"] + "/"}index.html"{CUR if q is p else ""}>{e(q.get("navLabel") or q.get("title"))}</a>'
                     for q in live) + "</div></nav>"
-            main = f'<main class="fm" id="top-fm">\n{MARK}\n{nav}\n{render_blocks(p.get("blocks", []), rel)}\n</main>'
+            # 社友協作區（第 1 段示範）：只放空的掛載點與腳本，登入後才由腳本向 /api/me 抓，協作內容不進靜態 HTML
+            mz = member_zone(rel) if zid == "forum" else ""
+            main = f'<main class="fm" id="top-fm">\n{MARK}\n{nav}\n{render_blocks(p.get("blocks", []), rel)}\n{mz}</main>'
             title = re.sub(r"[<>\"'`{}\\\x00-\x1f]", "", str(p.get("title") or "")).strip() or label
             if slug != "index" and label not in title:
                 title += "｜" + label
