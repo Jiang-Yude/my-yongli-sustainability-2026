@@ -23,6 +23,16 @@
   var API = REL + "api/chat";
   var LOG_API = REL + "api/chat-log";
 
+  /* 開關（2026-12-21 江江：後台一鍵打開、一鍵關閉）：狀態存在活動看板「成員與權限」頁的「官網小客服」。
+     只有讀到 secretary === true 才掛出來；關閉、讀不到、逾時一律不出現。 */
+  var SETTINGS = "https://rotary-hub-v7n2x8.pages.dev/api/site/settings";
+  fetch(SETTINGS, { credentials: "omit" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.secretary === true) start(); })
+    .catch(function () {});
+
+  function start() {
+
   /* 對話記錄（2026-09-01 加）：只為了讓江江在 /stats.html 看得到「大家都問什麼」。
      vid＝這台瀏覽器的隨機碼、sid＝這次瀏覽的隨機碼，兩個都不是帳號、也不對應到人。
      不記 IP、不做會員、不追跨站行為。記錄失敗一律安靜跳過，不影響對話。 */
@@ -363,4 +373,5 @@
 
   document.body.appendChild(root);
   if (prev && prev.open) setOpen(true);
+  } // start 結束
 })();
