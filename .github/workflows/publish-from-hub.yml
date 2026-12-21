@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "沒有待發布也照跑一次"
+        description: "沒有待發布也照跑一次，並把 main 上的程式一起上線（要江江說好）"
         type: boolean
         default: false
 
@@ -91,6 +91,11 @@ jobs:
             git diff --cached --quiet || git commit -q -m "後台上官網：合併 main 後重產"
           fi
 
+      # 自動發布只帶內容；伺服器程式沿用上次手動核可的版本，沒核可的程式不會跟著上線（2026-12-22）
+      - name: 程式釘在核可版本
+        if: steps.go.outputs.run == 'true' && inputs.force != true
+        run: bash .github/scripts/pin-code.sh pin
+
       # 先部署、驗收，最後才 push 與回報（氖哥審程式第 2 點：push 成功但部署失敗，下一輪會誤判沒變化）
       # 有待發布就一定部署，不看這輪有沒有新 commit
       - name: 部署到 Cloudflare Pages（3481rctsi）
@@ -132,6 +137,10 @@ jobs:
         if: steps.go.outputs.run == 'true'
         run: |
           git push -q origin HEAD:main || { echo "::error::push 被拒絕（main 剛有新 commit），下一輪會從新的 main 重新同步與部署"; exit 1; }
+
+      - name: 記下核可的程式版本（只有手動 force 才會）
+        if: steps.go.outputs.run == 'true' && inputs.force == true
+        run: bash .github/scripts/pin-code.sh approve
 
       - name: 回報後台：成功
         if: success() && steps.go.outputs.run == 'true'
